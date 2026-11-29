@@ -296,6 +296,60 @@ font-size:13px;
 .car-trackers{grid-template-columns:1fr;}
 }
 
+/* RCB FAN WALL */
+.fan-wall{
+background:#100707;
+color:white;
+padding:85px 7%;
+text-align:center;
+border-top:4px solid #e50914;
+}
+.fan-wall .gold{color:#ff4935;}
+.fan-intro{
+color:#bbb;
+max-width:650px;
+margin:15px auto 40px;
+line-height:1.8;
+}
+.fan-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+max-width:950px;
+margin:auto;
+}
+.fan-card{
+background:#1b1111;
+border:1px solid #492020;
+border-bottom:4px solid #e50914;
+padding:30px 22px;
+text-align:left;
+}
+.fan-card h3{
+color:#ff4935;
+margin-bottom:15px;
+}
+.fan-card p{
+color:#ddd;
+line-height:1.8;
+}
+.fan-signature{
+color:#ffbd00;
+font-size:12px;
+font-weight:bold;
+margin-top:18px;
+letter-spacing:1px;
+}
+.fan-call{
+margin-top:35px;
+color:#ff4935;
+font-weight:900;
+letter-spacing:2px;
+}
+@media(max-width:650px){
+.fan-wall{padding:60px 18px;}
+.fan-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -378,6 +432,40 @@ font-size:13px;
   </div>
 </section>
 
+  <section id="fan-wall" class="fan-wall">
+  <div class="gold">THE RED ARMY. ONE FAMILY.</div>
+  <h2>THE <span>RCB FAN WALL</span></h2>
+
+  <p class="fan-intro">
+    Every journey has a story. Every fan has a voice.
+    This expedition belongs to all of us.
+    Share the passion. Feel the spirit. PlayBold!
+  </p>
+
+  <div class="fan-grid">
+    <div class="fan-card">
+      <h3>❤️ ONE TEAM. ONE DREAM.</h3>
+      <p>
+        Across cities, across states, across India —
+        wherever RCB goes, the Red Army follows.
+      </p>
+      <div class="fan-signature">UNITED BY RCB</div>
+    </div>
+
+    <div class="fan-card">
+      <h3>🏏 MAKE SOME NOISE!</h3>
+      <p>
+        Three cars, countless kilometres and millions
+        of passionate fans cheering for one team.
+      </p>
+      <div class="fan-signature">THE PLAYBOLD SPIRIT</div>
+    </div>
+  </div>
+
+  <div class="fan-call">
+    YOUR VOICE. YOUR TEAM. YOUR EXPEDITION.
+  </div>
+  </section>
   <section class="cars">
 <div class="gold">THREE CARS. ONE MISSION.</div>
 <h2>THE <span>EXPEDITION FLEET</span></h2>
