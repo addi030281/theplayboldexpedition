@@ -184,6 +184,118 @@ nav a{margin-left:10px;font-size:10px}
 .hero{min-height:650px}
 section{padding:65px 6%}
 }
+
+/* LIVE EXPEDITION CONTROL ROOM */
+.control-room{
+background:#090909;
+color:#f4f0e8;
+padding:85px 7%;
+text-align:center;
+border-top:5px solid #e52b20;
+}
+.control-room .gold{
+color:#ff572e;
+font-weight:800;
+letter-spacing:3px;
+margin-bottom:18px;
+}
+.control-room h2{
+font-size:clamp(30px,5vw,58px);
+font-weight:900;
+line-height:1.1;
+margin:15px 0;
+}
+.control-room h2 span{
+color:#e52b20;
+}
+.control-intro{
+color:#bbb;
+max-width:650px;
+margin:20px auto 40px;
+line-height:1.7;
+}
+.control-map{
+background:linear-gradient(145deg,#24100e,#111);
+border:1px solid #e52b20;
+padding:45px 20px;
+max-width:850px;
+margin:0 auto 45px;
+}
+.map-label{
+color:#ff572e;
+font-weight:800;
+letter-spacing:2px;
+font-size:13px;
+}
+.map-symbol{
+font-size:65px;
+margin:25px 0 10px;
+}
+.control-map h3{
+font-size:25px;
+margin:10px 0;
+}
+.control-map p{
+color:#bbb;
+max-width:550px;
+margin:15px auto;
+line-height:1.7;
+}
+.route-status{
+display:inline-block;
+border:1px solid #e52b20;
+color:#ff572e;
+padding:12px 22px;
+margin-top:15px;
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+}
+.car-trackers{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+max-width:1050px;
+margin:auto;
+}
+.tracker{
+background:#151515;
+border-bottom:4px solid #e52b20;
+padding:30px 15px;
+}
+.car-number{
+color:#ff572e;
+font-size:11px;
+letter-spacing:1px;
+font-weight:800;
+}
+.tracker h3{
+font-size:30px;
+margin:18px 0 8px;
+}
+.tracker p{
+color:#bbb;
+font-size:13px;
+letter-spacing:1px;
+}
+.tracker span{
+display:inline-block;
+margin-top:15px;
+color:#ff572e;
+font-size:11px;
+font-weight:800;
+}
+.control-footer{
+margin-top:45px;
+font-weight:900;
+letter-spacing:2px;
+font-size:13px;
+}
+@media(max-width:700px){
+.control-room{padding:60px 18px;}
+.car-trackers{grid-template-columns:1fr;}
+}
+
 </style>
 </head>
 <body>
@@ -221,7 +333,52 @@ section{padding:65px 6%}
 <p>The PlayBold Expedition 2027 is an extraordinary road journey following Royal Challengers Bengaluru across India during IPL 2027. Three cars, one passionate crew and countless stories waiting to be discovered.</p>
 </section>
 
-<section class="cars">
+
+<section id="control-room" class="control-room">
+  <div class="gold">THE JOURNEY. LIVE.</div>
+  <h2>THE EXPEDITION <span>CONTROL ROOM</span></h2>
+  <p class="control-intro">
+    Three cars. One team. Every RCB match.
+    Follow our journey across India.
+  </p>
+
+  <div class="control-map">
+    <div class="map-label">INDIA • THE ROAD AWAITS</div>
+    <div class="map-symbol">🇮🇳</div>
+    <h3>THE ROUTE IS COMING</h3>
+    <p>Our expedition route will be revealed after the official IPL 2027 fixtures are announced.</p>
+    <div class="route-status">ROUTE COMING SOON</div>
+  </div>
+
+  <div class="car-trackers">
+    <div class="tracker">
+      <div class="car-number">01 / THE LEAD VEHICLE</div>
+      <h3>BOUNCER</h3>
+      <p>MAHINDRA THAR ROXX</p>
+      <span>READY FOR THE ROAD</span>
+    </div>
+
+    <div class="tracker">
+      <div class="car-number">02 / THE CREATOR VEHICLE</div>
+      <h3>GOOGLY</h3>
+      <p>MAHINDRA SCORPIO-N</p>
+      <span>READY FOR THE ROAD</span>
+    </div>
+
+    <div class="tracker">
+      <div class="car-number">03 / THE EXPLORER VEHICLE</div>
+      <h3>YORKER</h3>
+      <p>MAHINDRA XUV700</p>
+      <span>READY FOR THE ROAD</span>
+    </div>
+  </div>
+
+  <div class="control-footer">
+    WE TRAVEL. WE CREATE. WE CHEER. WE PLAYBOLD!
+  </div>
+</section>
+
+  <section class="cars">
 <div class="gold">THREE CARS. ONE MISSION.</div>
 <h2>THE <span>EXPEDITION FLEET</span></h2>
 <img src="1000361983.avif" alt="Three expedition vehicles">
