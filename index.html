@@ -423,7 +423,87 @@ background:#ff4935;
 .sponsor-zone{padding:60px 18px;}
 .sponsor-grid{grid-template-columns:1fr;}
 }
+/* ANIMATED EXPEDITION MAP */
+.animated-map{
+background:#080808;
+border:1px solid #a51c25;
+padding:25px 15px;
+}
+.route-map{
+max-width:650px;
+margin:25px auto;
+}
+.india-route{
+width:100%;
+height:auto;
+overflow:visible;
+}
+.india-outline{
+fill:#171717;
+stroke:#d6a94b;
+stroke-width:3;
+stroke-linejoin:round;
+}
+.route-line{
+fill:none;
+stroke:#ed202b;
+stroke-width:4;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-dasharray:10 7;
+animation:routeGlow 2s linear infinite;
+}
+.city-points circle{
+fill:#ed202b;
+stroke:#fff;
+stroke-width:2;
+}
+.city-points text{
+fill:#fff;
+font-size:11px;
+font-weight:bold;
+}
+.moving-car text{
+font-size:25px;
+text-anchor:middle;
+dominant-baseline:middle;
+}
+.map-note{
+color:#aaa;
+font-size:12px;
+margin-top:15px;
+}
+@keyframes routeGlow{
+to{stroke-dashoffset:-34;}
+  }
+ /* REAL INDIA EXPEDITION MAP */
+#expedition-map{
+  width:100%;
+  height:480px;
+  max-width:900px;
+  margin:25px auto;
+  border:1px solid #a51c25;
+  border-radius:10px;
+  background:#111;
+  z-index:1;
+}
+.animated-map{
+  background:#080808;
+  border:1px solid #a51c25;
+  padding:25px 15px;
+}
+.map-note{
+  color:#aaa;
+  font-size:12px;
+  margin-top:15px;
+}
+.expedition-car{
+  font-size:25px;
+  text-align:center;
+  line-height:28px;
+} 
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -469,14 +549,7 @@ background:#ff4935;
     Follow our journey across India.
   </p>
 
-  <div class="control-map">
-    <div class="map-label">INDIA • THE ROAD AWAITS</div>
-    <div class="map-symbol">🇮🇳</div>
-    <h3>THE ROUTE IS COMING</h3>
-    <p>Our expedition route will be revealed after the official IPL 2027 fixtures are announced.</p>
-    <div class="route-status">ROUTE COMING SOON</div>
-  </div>
-
+  
   <div class="car-trackers">
     <div class="tracker">
       <div class="car-number">01 / THE LEAD VEHICLE</div>
@@ -499,6 +572,14 @@ background:#ff4935;
       <span>READY FOR THE ROAD</span>
     </div>
   </div>
+
+<div class="control-map animated-map">
+  <div class="map-label">THE PLAYBOLD EXPEDITION • INDIA ROUTE</div>
+  <h3>ONE COUNTRY. THIRTEEN STOPS.</h3>
+  <div id="expedition-map"></div>
+  <div class="route-status">13 STOPS • 9 CITIES • PROPOSED ROUTE</div>
+  <p class="map-note">Route demonstration • Subject to official IPL 2027 fixtures</p>
+</div>
 
   <div class="control-footer">
     WE TRAVEL. WE CREATE. WE CHEER. WE PLAYBOLD!
@@ -755,6 +836,78 @@ THE PLAYBOLD EXPEDITION 2027<br>
 
   </div>
 </section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const stops = [
+[12.9716,77.5946,"1. Bengaluru"],
+[26.1445,91.7362,"2. Guwahati"],
+[19.0760,72.8777,"3. Mumbai"],
+[12.9716,77.5946,"4. Bengaluru"],
+[28.6139,77.2090,"5. Delhi"],
+[23.0225,72.5714,"6. Ahmedabad"],
+[26.8467,80.9462,"7. Lucknow"],
+[21.2514,81.6296,"8. Raipur"],
+[32.2190,76.3234,"9. Dharamshala"],
+[17.3850,78.4867,"10. Hyderabad"],
+[32.2190,76.3234,"11. Dharamshala"],
+[23.0225,72.5714,"12. Ahmedabad"],
+[12.9716,77.5946,"13. Bengaluru"]
+];
+
+const map = L.map('expedition-map').setView([22,80],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'© OpenStreetMap'
+}).addTo(map);
+
+const points = stops.map(s => [s[0],s[1]]);
+
+L.polyline(points,{
+  color:'#ed202b',
+  weight:4,
+  opacity:0.9
+}).addTo(map);
+
+stops.forEach(s => {
+  L.circleMarker([s[0],s[1]],{
+    radius:6,
+    color:'#fff',
+    fillColor:'#ed202b',
+    fillOpacity:1
+  }).addTo(map).bindPopup(s[2]);
+});
+
+map.fitBounds(points,{padding:[25,25]});
+
+const car = L.marker(points[0],{
+  icon:L.divIcon({
+    className:'expedition-car',
+    html:'🏎️',
+    iconSize:[35,35],
+    iconAnchor:[17,17]
+  })
+}).addTo(map);
+
+const wait = ms => new Promise(r => setTimeout(r,ms));
+
+async function driveRoute(){
+  while(true){
+    for(let i=0;i<points.length-1;i++){
+      const a=points[i], b=points[i+1];
+      for(let t=0;t<=1;t+=0.02){
+        car.setLatLng([
+          a[0]+(b[0]-a[0])*t,
+          a[1]+(b[1]-a[1])*t
+        ]);
+        await wait(35);
+      }
+      await wait(1200);
+    }
+    await wait(1500);
+  }
+}
+driveRoute();
+</script>
 </body>
 </html>
 
