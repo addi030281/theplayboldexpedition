@@ -350,6 +350,79 @@ letter-spacing:2px;
 .fan-wall{padding:60px 18px;}
 .fan-grid{grid-template-columns:1fr;}
 }
+/* SPONSOR ZONE */
+.sponsor-zone{
+background:linear-gradient(145deg,#170707,#080808);
+color:#fff;
+padding:85px 7%;
+text-align:center;
+border-top:5px solid #e50914;
+}
+.sponsor-zone .gold{
+color:#ff4935;
+font-weight:800;
+letter-spacing:3px;
+margin-bottom:18px;
+}
+.sponsor-zone h2{
+font-size:clamp(30px,5vw,55px);
+font-weight:900;
+line-height:1.15;
+margin:18px 0;
+}
+.sponsor-zone h2 span{
+color:#e50914;
+}
+.sponsor-intro{
+color:#bbb;
+max-width:720px;
+margin:20px auto 40px;
+line-height:1.8;
+}
+.sponsor-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+max-width:1100px;
+margin:auto;
+}
+.sponsor-card{
+background:#171111;
+border:1px solid #492020;
+border-bottom:4px solid #e50914;
+padding:30px 20px;
+}
+.sponsor-card h3{
+color:#ff4935;
+font-size:16px;
+margin-bottom:15px;
+}
+.sponsor-card p{
+color:#bbb;
+line-height:1.7;
+font-size:14px;
+}
+.sponsor-message{
+margin:45px 0 30px;
+font-weight:900;
+letter-spacing:2px;
+}
+.sponsor-button{
+display:inline-block;
+background:#e50914;
+color:white;
+padding:16px 30px;
+text-decoration:none;
+font-weight:900;
+letter-spacing:1px;
+}
+.sponsor-button:hover{
+background:#ff4935;
+}
+@media(max-width:700px){
+.sponsor-zone{padding:60px 18px;}
+.sponsor-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -471,6 +544,40 @@ letter-spacing:2px;
 <h2>THE <span>EXPEDITION FLEET</span></h2>
 <img src="1000361983.avif" alt="Three expedition vehicles">
 <p style="color:#aaa;margin-top:20px">Our journey across India, one destination at a time.</p>
+</section>
+<section id="sponsors" class="sponsor-zone">
+  <div class="gold">YOUR BRAND. OUR JOURNEY.</div>
+
+  <h2>PARTNER WITH THE <span>EXPEDITION</span></h2>
+
+  <p class="sponsor-intro">
+    Be part of India's most exciting cricket road-trip adventure.
+    Join The PlayBold Expedition 2027 and take your brand
+    across India, following Royal Challengers Bengaluru.
+  </p>
+
+  <div class="sponsor-grid">
+    <div class="sponsor-card">
+      <h3>01 / NATIONAL REACH</h3>
+      <p>Connect with cricket fans and audiences across multiple Indian cities.</p>
+    </div>
+
+    <div class="sponsor-card">
+      <h3>02 / CONTENT PARTNERSHIP</h3>
+      <p>Feature your brand through travel stories, videos, reels and expedition updates.</p>
+    </div>
+
+    <div class="sponsor-card">
+      <h3>03 / BRAND VISIBILITY</h3>
+      <p>Explore brand integration opportunities across our three expedition vehicles and digital platforms.</p>
+    </div>
+  </div>
+
+  <div class="sponsor-message">
+    THREE CARS. ONE TEAM. ENDLESS POSSIBILITIES.
+  </div>
+
+  <a href="#contact" class="sponsor-button">BECOME A PARTNER</a>
 </section>
 <section class="playbold-banner">
 <h2>#PLAYBOLD</h2>
