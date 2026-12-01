@@ -930,7 +930,9 @@ const stops = [
 ];
 
 const mapBox = document.getElementById("expedition-map");
-
+if (!mapBox) {
+  console.error("Expedition map container not found");
+} else {
 mapBox.innerHTML = `
 <div class="india-map-layout">
   <svg class="india-map-art" viewBox="0 0 700 650" role="img" aria-label="Stylized India expedition route">
@@ -955,7 +957,6 @@ mapBox.innerHTML = `
     <div class="map-stat"><strong>3</strong><span>EXPEDITION SUVs</span></div>
   </div>
 </div>`;
-
 const svgNS = "http://www.w3.org/2000/svg";
 
 const project = ([lat, lon]) => [
@@ -1010,7 +1011,7 @@ async function driveRoute() {
 }
 
 driveRoute();
-
+}
 </script>
 </body>
 </html>
