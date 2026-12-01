@@ -966,7 +966,17 @@ const project = ([lat, lon]) => [
   610 - (lat - 6) * 18
 ];
 
-const points = stops.map(s => project(s));
+
+const points = stops.map((s, i) => {
+  const p = project(s);
+
+  if (i === 1) p[0] -= 18;  // Guwahati
+  if (i === 7) p[0] -= 10;  // Raipur
+  if (i === 8 || i === 10) p[0] -= 22; // Dharamshala
+
+  return p;
+});
+
 
 const route = document.getElementById("route-path");
 route.setAttribute("points", points.map(p => p.join(",")).join(" "));
