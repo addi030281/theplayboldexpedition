@@ -1045,6 +1045,30 @@ async function driveRoute() {
 
 driveRoute();
 }
+  
+/* JOURNEY FULL-WIDTH BANNER */
+.story h2.section-hashtag {
+  display: block;
+  width: calc(100% + 16vw);
+  margin: 20px 0 20px -8vw;
+  padding: 22px 5%;
+  box-sizing: border-box;
+  background: #ff4935;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(28px, 5vw, 54px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+@media(max-width:650px) {
+  .story h2.section-hashtag {
+    width: calc(100% + 12vw);
+    margin-left: -6vw;
+  }
+}
+
 </script>
 </body>
 </html>
