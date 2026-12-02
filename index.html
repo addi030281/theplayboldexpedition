@@ -972,14 +972,15 @@ mapBox.innerHTML = `
 </div>`;
 const svgNS = "http://www.w3.org/2000/svg";
 
+
 const project = ([lat, lon]) => [
-  100 + (lon - 68) * 13.2,
-  610 - (lat - 6) * 18
+  110 + (lon - 68) * 17.0,
+  618 - (lat - 6.7) * 21.46
 ];
 
 const points = stops.map(s => project(s));
 
-const route = document.getElementById("route-path");
+  const route = document.getElementById("route-path");
 route.setAttribute("points", points.map(p => p.join(",")).join(" "));
 const cityGroup = document.getElementById("city-points");
 
