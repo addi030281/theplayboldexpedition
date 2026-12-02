@@ -1,280 +1,1028 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The PlayBold Expedition 2027</title>
-<meta name="description" content="Three cars. One team. Every RCB match. Follow The PlayBold Expedition 2027 across India.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="The PlayBold Expedition 2027 — They say cricket is a game. For us, it's a journey. WE ARE DRIVING IT. Follow our road trip supporting RCB across India.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The PlayBold Expedition 2027">
 <meta property="og:description" content="They say cricket is a game. For us, it's a journey. WE ARE DRIVING IT.">
 <meta property="og:url" content="https://www.theplayboldexpedition.com/">
 <meta property="og:image" content="https://www.theplayboldexpedition.com/1000358157.jpg">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The PlayBold Expedition 2027">
+<meta name="twitter:description" content="WE ARE DRIVING IT. Follow the PlayBold Expedition across India.">
+<meta name="twitter:image" content="https://www.theplayboldexpedition.com/1000358157.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The PlayBold Expedition 2027</title>
+<meta name="description" content="They say cricket is a game. For us, it's a journey. We are driving it. The PlayBold Expedition 2027.">
 <style>
-:root{--red:#e50920;--hot:#ff4935;--gold:#d6af55;--black:#070707;--panel:#111;--white:#f7f4ef;--muted:#aaa}
+  #vehicles {
+  width: 100%;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #111111;
+  border: 1px solid #b71c1c;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(183, 28, 28, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;}
+
+.vehicle-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.vehicle-card {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+  #vehicles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.vehicle-heading {
+  grid-column: 1 / -1;
+}
+
+.vehicle-card {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.vehicle-card img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.vehicle-card h3 {
+  color: #ff3030;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.vehicle-card p {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.vehicle-card p {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}}
+
+@media (max-width: 768px) {
+  #vehicles {
+    grid-template-columns: 1fr;
+  }
+}
+.vehicle-card img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  object-fit: contain;
+.vehicle-card h3 {
+  color: #ff3030;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.vehicle-card p {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--black);color:var(--white);line-height:1.55}
-a{color:inherit}
-.topbar{position:absolute;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:linear-gradient(#000b,transparent)}
-.brand img{width:74px;height:64px;object-fit:contain}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.5px}
-nav a:hover{color:var(--gold)}
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:115px 20px 70px}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0005),linear-gradient(0deg,#070707 0%,transparent 55%,#0008)}
-.hero-content{position:relative;z-index:2;max-width:1000px}
-.hero-logo{width:135px;height:105px;object-fit:contain;margin-bottom:15px}
-.kicker{color:var(--gold);font-weight:900;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(45px,9vw,110px);line-height:.94;letter-spacing:-4px;font-weight:1000;margin:22px 0;text-transform:uppercase}
-h1 span{color:var(--hot)}
-.hero p{font-size:clamp(14px,2vw,19px);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.drive-line{font-size:clamp(22px,4vw,36px);color:var(--hot);font-weight:1000;letter-spacing:3px;margin-top:8px}
-.btn{display:inline-block;background:var(--red);color:white;text-decoration:none;padding:15px 25px;margin:28px 8px 0;font-size:12px;font-weight:900;letter-spacing:2px;border:1px solid var(--red);transition:.2s}
-.btn:hover{background:transparent;color:white}
-.btn.outline{background:transparent;border-color:var(--gold)}
-section{padding:82px 7%;text-align:center}
-h2{font-size:clamp(30px,5vw,54px);line-height:1.05;font-weight:1000;letter-spacing:-1px;margin:15px 0 22px;text-transform:uppercase}
-h2 span{color:var(--hot)}
-.lead{max-width:800px;margin:0 auto;color:#c5c5c5;line-height:1.85}
+body{font-family:Arial,sans-serif;background:#080808;color:white}
+.hero-content{position:relative;z-index:2;padding:25px;max-width:950px}
+.logo{width:75px;height:65px;object-fit:contain}
+  nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+z-index:10;
+padding:14px 4%;
+  }
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0005),linear-gradient(0deg,#080808,#0002 70%)}
+.hero-content{position:relative;z-index:2;padding:25px;max-width:950px}
+.hero-logo{width:145px;height:110px;object-fit:contain;margin-bottom:15px}
+.tag{color:#ffbd00;letter-spacing:5px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(48px,9vw,112px);line-height:0.98;margin:22px 0;font-weight:1000;letter-spacing:-3px;text-transform:uppercase}
+h1 span{color:#ff4935}
+  .playbold-banner{
+background:#ff4935;
+padding:55px 20px;
+text-align:center;
+}
+.playbold-banner h2{
+font-size:clamp(65px,12vw,150px);
+font-weight:1000;
+color:#090909;
+letter-spacing:-5px;
+line-height:0.9;
+margin:0;
+}
+.playbold-banner p{
+color:#090909;
+font-weight:900;
+letter-spacing:2px;
+font-size:16px;
+}
+  .driving-line{
+font-size:30px;
+color:#ff4935;
+font-weight:1000;
+letter-spacing:3px;
+text-transform:uppercase;
+margin-top:10px;
+  }
+.hero p{font-size:18px;color:#fff;letter-spacing:2px;font-weight:700;text-transform:uppercase;line-height:1.7}
+.btn{display:inline-block;margin-top:30px;background:#e50914;color:white;padding:16px 28px;text-decoration:none;font-weight:bold;letter-spacing:2px}
+section{padding:85px 8%;text-align:center}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:22px}
+h2 span{color:#ffbd00}
 .intro{background:#111}
-.intro .lead + .lead{margin-top:12px}
-.control{background:#090909;border-top:4px solid var(--red)}
-.car-grid,.feature-grid,.city-grid,.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1150px;margin:38px auto 0}
-.car,.feature,.city,.sponsor-card{background:linear-gradient(145deg,#191919,#0d0d0d);border:1px solid #292323;border-bottom:3px solid var(--red);padding:28px 20px;text-align:left}
-.car small{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}
-.car h3{font-size:30px;margin:10px 0;color:var(--hot)}
-.car p,.feature p,.city p,.sponsor-card p{color:#bdbdbd;font-size:14px;line-height:1.75}
-.car strong{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-top:15px}
-.map-section{background:radial-gradient(ellipse at center,#2a1014,#080808 70%);padding:70px 3%}
-.map-wrap{max-width:1200px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(180px,1fr);gap:25px;align-items:center}
-.map-art{width:100%;height:auto;min-height:400px;overflow:visible}
-.map-art image{opacity:.8}
-.route{fill:none;stroke:#ff2638;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #ff172b)}
-.city-points circle{fill:var(--gold);stroke:#fff1bd;stroke-width:2}
-.city-points text{fill:white;font-size:12px;font-weight:bold;paint-order:stroke;stroke:#16090d;stroke-width:3px}
-.map-stats{display:grid;gap:14px}
-.map-stat{padding:22px 10px;background:#ffffff09;border:1px solid #d6af5570}
-.map-stat strong{display:block;color:var(--gold);font-size:32px}
-.map-stat span{font-size:10px;color:#ddd;letter-spacing:1.5px}
-.note{color:#999;font-size:12px;margin-top:20px}
-.story-section{background:#111}
-.feature-grid{grid-template-columns:repeat(4,1fr)}
-.feature h3,.city h3,.sponsor-card h3{color:var(--gold);font-size:16px;letter-spacing:1px;margin-bottom:10px}
-.city-grid{grid-template-columns:repeat(3,1fr)}
-.city{min-height:180px}
-.city .number{font-size:11px;color:var(--hot);font-weight:900;letter-spacing:2px}
-.city h3{font-size:23px;color:white;margin:8px 0}
-.city p{font-size:13px}
-.city-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.city-nav a{border:1px solid #73303a;padding:10px 16px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1px}
-.fleet{background:#080808}
-.fleet-photo{width:min(100%,1000px);height:auto;border-radius:8px;margin:28px auto 0;display:block}
-.fan{background:#16090b;border-top:4px solid var(--red)}
-.fan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:950px;margin:35px auto 0}
-.fan-card{background:#211214;border:1px solid #482126;padding:28px;text-align:left}
-.fan-card h3{color:var(--hot);margin-bottom:10px}
-.fan-card p{color:#ccc;line-height:1.8}
-.sponsor{background:linear-gradient(140deg,#21090d,#090909);border-top:4px solid var(--red)}
-.sponsor-grid{grid-template-columns:repeat(3,1fr)}
-.sponsor-card{text-align:center}
-.crew{background:#111}
-.social{background:#080808}
-.social-links{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
-.social-links a{font-weight:900;color:var(--gold);font-size:13px;text-decoration:none;border:1px solid #514126;padding:12px 17px}
-.social-links a:hover{background:var(--red);color:white}
-.banner{background:var(--hot);color:#080808;padding:48px 15px}
-.banner h2{font-size:clamp(58px,12vw,145px);letter-spacing:-5px;margin:0}
-.banner p{font-weight:900;letter-spacing:2px}
+.intro p,.story p{max-width:800px;margin:15px auto;color:#bbb;line-height:1.9;font-size:16px}
+.gold{color:#ffbd00;font-weight:bold;letter-spacing:3px;font-size:12px}
+.cars{background:#080808}
+.cars img{width:100%;max-width:1100px;border-radius:8px;margin-top:25px}
+.story{background:#111}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:35px}
+.story-card{background:#1b1b1b;border-bottom:3px solid #e50914;padding:30px 20px}
+.story-card h3{color:#ffbd00;margin-bottom:12px}
+.story-card p{font-size:14px;color:#bbb;line-height:1.7}
+.crew{background:#090909}
+.sponsor{background:linear-gradient(135deg,#180000,#111)}
+.sponsor p{color:#bbb;line-height:1.8;max-width:700px;margin:auto}
 .contact{background:#111}
-footer{padding:28px 15px;text-align:center;background:#030303;color:#777;font-size:12px;line-height:2}
-footer strong{color:var(--gold)}
-@media(max-width:800px){.topbar{align-items:flex-start}.brand img{width:55px;height:50px}nav{justify-content:flex-end;gap:10px;max-width:78%}nav a{font-size:9px}.car-grid,.city-grid,.sponsor-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.map-wrap{grid-template-columns:1fr}.map-art{min-height:0}.map-stats{grid-template-columns:repeat(3,1fr);gap:7px}.map-stat{padding:12px 4px}.map-stat strong{font-size:22px}.map-stat span{font-size:8px}.fan-grid{grid-template-columns:1fr}section{padding:62px 6%}}
-@media(max-width:430px){nav{gap:8px}nav a{font-size:8px;letter-spacing:.5px}.hero-logo{width:110px;height:85px}h1{letter-spacing:-2px}.feature-grid{grid-template-columns:1fr}}
+footer{padding:28px;text-align:center;background:#050505;color:#777;font-size:12px;line-height:2}
+footer span{color:#ffbd00}
+@media(max-width:650px){
+nav{padding:14px 4%}
+nav a{margin-left:10px;font-size:10px}
+.logo{width:55px;height:50px}
+.hero{min-height:650px}
+section{padding:65px 6%}
+}
+
+/* LIVE EXPEDITION CONTROL ROOM */
+.control-room{
+background:#090909;
+color:#f4f0e8;
+padding:85px 7%;
+text-align:center;
+border-top:5px solid #e52b20;
+}
+.control-room .gold{
+color:#ff572e;
+font-weight:800;
+letter-spacing:3px;
+margin-bottom:18px;
+}
+.control-room h2{
+font-size:clamp(30px,5vw,58px);
+font-weight:900;
+line-height:1.1;
+margin:15px 0;
+}
+.control-room h2 span{
+color:#e52b20;
+}
+.control-intro{
+color:#bbb;
+max-width:650px;
+margin:20px auto 40px;
+line-height:1.7;
+}
+.control-map{
+background:linear-gradient(145deg,#24100e,#111);
+border:1px solid #e52b20;
+padding:45px 20px;
+max-width:850px;
+margin:0 auto 45px;
+}
+.map-label{
+color:#ff572e;
+font-weight:800;
+letter-spacing:2px;
+font-size:13px;
+}
+.map-symbol{
+font-size:65px;
+margin:25px 0 10px;
+}
+.control-map h3{
+font-size:25px;
+margin:10px 0;
+}
+.control-map p{
+color:#bbb;
+max-width:550px;
+margin:15px auto;
+line-height:1.7;
+}
+.route-status{
+display:inline-block;
+border:1px solid #e52b20;
+color:#ff572e;
+padding:12px 22px;
+margin-top:15px;
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+}
+.car-trackers{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+max-width:1050px;
+margin:auto;
+}
+.tracker{
+background:#151515;
+border-bottom:4px solid #e52b20;
+padding:30px 15px;
+}
+.car-number{
+color:#ff572e;
+font-size:11px;
+letter-spacing:1px;
+font-weight:800;
+}
+.tracker h3{
+font-size:30px;
+margin:18px 0 8px;
+}
+.tracker p{
+color:#bbb;
+font-size:13px;
+letter-spacing:1px;
+}
+.tracker span{
+display:inline-block;
+margin-top:15px;
+color:#ff572e;
+font-size:11px;
+font-weight:800;
+}
+.control-footer{
+margin-top:45px;
+font-weight:900;
+letter-spacing:2px;
+font-size:13px;
+}
+@media(max-width:700px){
+.control-room{padding:60px 18px;}
+.car-trackers{grid-template-columns:1fr;}
+}
+
+/* RCB FAN WALL */
+.fan-wall{
+background:#100707;
+color:white;
+padding:85px 7%;
+text-align:center;
+border-top:4px solid #e50914;
+}
+.fan-wall .gold{color:#ff4935;}
+.fan-intro{
+color:#bbb;
+max-width:650px;
+margin:15px auto 40px;
+line-height:1.8;
+}
+.fan-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+max-width:950px;
+margin:auto;
+}
+.fan-card{
+background:#1b1111;
+border:1px solid #492020;
+border-bottom:4px solid #e50914;
+padding:30px 22px;
+text-align:left;
+}
+.fan-card h3{
+color:#ff4935;
+margin-bottom:15px;
+}
+.fan-card p{
+color:#ddd;
+line-height:1.8;
+}
+.fan-signature{
+color:#ffbd00;
+font-size:12px;
+font-weight:bold;
+margin-top:18px;
+letter-spacing:1px;
+}
+.fan-call{
+margin-top:35px;
+color:#ff4935;
+font-weight:900;
+letter-spacing:2px;
+}
+@media(max-width:650px){
+.fan-wall{padding:60px 18px;}
+.fan-grid{grid-template-columns:1fr;}
+}
+/* SPONSOR ZONE */
+.sponsor-zone{
+background:linear-gradient(145deg,#170707,#080808);
+color:#fff;
+padding:85px 7%;
+text-align:center;
+border-top:5px solid #e50914;
+}
+.sponsor-zone .gold{
+color:#ff4935;
+font-weight:800;
+letter-spacing:3px;
+margin-bottom:18px;
+}
+.sponsor-zone h2{
+font-size:clamp(30px,5vw,55px);
+font-weight:900;
+line-height:1.15;
+margin:18px 0;
+}
+.sponsor-zone h2 span{
+color:#e50914;
+}
+.sponsor-intro{
+color:#bbb;
+max-width:720px;
+margin:20px auto 40px;
+line-height:1.8;
+}
+.sponsor-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+max-width:1100px;
+margin:auto;
+}
+.sponsor-card{
+background:#171111;
+border:1px solid #492020;
+border-bottom:4px solid #e50914;
+padding:30px 20px;
+}
+.sponsor-card h3{
+color:#ff4935;
+font-size:16px;
+margin-bottom:15px;
+}
+.sponsor-card p{
+color:#bbb;
+line-height:1.7;
+font-size:14px;
+}
+.sponsor-message{
+margin:45px 0 30px;
+font-weight:900;
+letter-spacing:2px;
+}
+.sponsor-button{
+display:inline-block;
+background:#e50914;
+color:white;
+padding:16px 30px;
+text-decoration:none;
+font-weight:900;
+letter-spacing:1px;
+}
+.sponsor-button:hover{
+background:#ff4935;
+}
+@media(max-width:700px){
+.sponsor-zone{padding:60px 18px;}
+.sponsor-grid{grid-template-columns:1fr;}
+}
+
+/* PLAYBOLD CINEMATIC INDIA MAP */
+.animated-map {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 35px 3%;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #351018 0%, #16090d 48%, #050505 100%);
+  border: 0;
+  overflow: hidden;
+}
+
+.animated-map .map-label {
+  color: #d6a94b;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.animated-map h3 {
+  color: #fff;
+  text-align: center;
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: 2px;
+  margin: 14px 0 28px;
+}
+
+#expedition-map {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 650px;
+  margin: 0 auto;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.india-map-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(180px, 1fr);
+  align-items: center;
+  gap: 25px;
+}
+
+.india-map-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.india-outline {
+  fill: #24191b;
+  stroke: #d6a94b;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 9px #a87935);
+}
+
+.route-line {
+  fill: none;
+  stroke: #ff2638;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px #ff172b);
+}
+
+.city-points circle {
+  fill: #e6b84f;
+  stroke: #fff1bd;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px #ffc84a);
+}
+
+.city-points text {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  paint-order: stroke;
+  stroke: #16090d;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.moving-car {
+  filter: drop-shadow(0 0 8px #fff);
+}
+
+.map-stats {
+  display: grid;
+  gap: 18px;
+  text-align: center;
+}
+
+.map-stat {
+  padding: 20px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(214,169,75,0.45);
+}
+
+.map-stat strong {
+  display: block;
+  color: #e6b84f;
+  font-size: 32px;
+}
+
+.map-stat span {
+  color: #ddd;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.map-note {
+  color: #aaa;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+@media(max-width:700px) {
+  .animated-map {
+    padding: 28px 12px;
+  }
+  #expedition-map {
+    min-height: 0;
+  }
+  .india-map-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .map-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .map-stat {
+    padding: 12px 4px;
+  }
+  .map-stat strong {
+    font-size: 22px;
+  }
+  .map-stat span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
-<div class="topbar">
-  <a class="brand" href="#home" aria-label="PlayBold home"><img src="/1000358157.jpg" alt="The PlayBold Expedition logo"></a>
-  <nav aria-label="Main navigation">
-    <a href="#home">HOME</a><a href="#control">CONTROL ROOM</a><a href="#journey">JOURNEY</a><a href="#fleet">FLEET</a><a href="#crew">CREW</a><a href="#social">SOCIAL</a><a href="#contact">CONTACT</a>
-  </nav>
+
+<nav>
+<img class="logo" src="file_00000000cd248211bdb299b2bfe33141.png" alt="PlayBold Logo">
+<div>
+<a href="#home">HOME</a>
+<a href="#journey">JOURNEY</a>
+<a href="#fleet">FLEET</a>
+<a href="#social">SOCIAL</a>
+<a href="#crew">TEAM</a>
+<a href="#contact">CONTACT</a>
 </div>
+</nav>
+
 <header class="hero" id="home">
-  <video autoplay muted loop playsinline poster="/1000361983.avif">
-    <source src="/1000361992.webm" type="video/webm">
-  </video>
-  <div class="hero-content">
-    <img class="hero-logo" src="/1000358157.jpg" alt="The PlayBold Expedition">
-    <div class="kicker">THE ROAD TO IPL 2027</div>
-    <h1>THREE CARS.<br><span>ONE TEAM.</span><br>EVERY RCB MATCH.</h1>
-    <p>They say cricket is a game. For us, it's a journey.</p>
-    <div class="drive-line">WE ARE DRIVING IT.</div>
-    <a class="btn" href="#journey">ENTER THE EXPEDITION</a>
-    <a class="btn outline" href="#sponsors">BECOME A SPONSOR</a>
-  </div>
+<video autoplay muted loop playsinline poster="1000361983.avif">
+<source src="1000361992.webm" type="video/webm">
+</video>
+<div class="hero-content">
+<img class="hero-logo" src="file_00000000cd248211bdb299b2bfe33141.png" alt="The PlayBold Expedition">
+<div class="tag">THE ROAD TO IPL 2027</div>
+<h1>THE PLAYBOLD<br><span>EXPEDITION 2027</span></h1>
+<p>They say cricket is a game. For us, it's a journey.</p>
+<p class="driving-line">WE ARE DRIVING IT.</p>
+<a class="btn" href="#journey">EXPLORE THE EXPEDITION</a>
+</div>
 </header>
 
 <section class="intro">
-  <div class="kicker">INDIA IS THE ROAD. CRICKET IS THE HEARTBEAT.</div>
-  <h2>WE DON'T JUST <span>WATCH CRICKET.</span></h2>
-  <p class="lead">We live it. We breathe it. We drive it.</p>
-  <p class="lead">The PlayBold Expedition 2027 is an independent creator-led road journey following Royal Challengers Bengaluru across India during IPL 2027. Three cars, one passionate crew and countless stories waiting to be discovered.</p>
+<div class="gold">ONE TEAM. THREE CARS. ONE BIG JOURNEY.</div>
+<h2>WE DON'T JUST <span>WATCH CRICKET.</span></h2>
+<p>We live it. We breathe it. We drive it.</p>
+<p>The PlayBold Expedition 2027 is an extraordinary road journey following Royal Challengers Bengaluru across India during IPL 2027. Three cars, one passionate crew and countless stories waiting to be discovered.</p>
 </section>
 
-<section class="control" id="control">
-  <div class="kicker">THE JOURNEY. LIVE.</div>
+<section id="control-room" class="control-room">
+  <div class="gold">THE JOURNEY. LIVE.</div>
   <h2>THE EXPEDITION <span>CONTROL ROOM</span></h2>
-  <p class="lead">Follow the convoy, explore the proposed route and meet the three machines carrying the PlayBold spirit.</p>
-  <div class="car-grid">
-    <article class="car"><small>01 / THE LEAD VEHICLE</small><h3>BOUNCER</h3><p>Mahindra Thar ROXX</p><strong>READY FOR THE ROAD</strong></article>
-    <article class="car"><small>02 / THE CREATOR VEHICLE</small><h3>GOOGLY</h3><p>Mahindra Scorpio-N</p><strong>READY FOR THE ROAD</strong></article>
-    <article class="car"><small>03 / THE EXPLORER VEHICLE</small><h3>YORKER</h3><p>Mahindra XUV700</p><strong>READY FOR THE ROAD</strong></article>
-  </div>
-</section>
+  <p class="control-intro">
+    Three cars. One team. Every RCB match.
+    Follow our journey across India.
+  </p>
 
-<section class="map-section" id="map-section">
-  <div class="kicker">THE PLAYBOLD EXPEDITION • INDIA ROUTE</div>
-  <h2>ONE COUNTRY. <span>THIRTEEN STOPS.</span></h2>
-  <p class="lead">A proposed road journey across India. Final destinations and sequence will be aligned with the official IPL 2027 fixtures.</p>
-  <div class="map-wrap">
-    <svg class="map-art" viewBox="0 0 700 650" role="img" aria-label="Proposed PlayBold route across India">
-      <image href="https://raw.githubusercontent.com/addi030281/theplayboldexpedition/main/India_outline.svg" x="0" y="0" width="700" height="650" preserveAspectRatio="xMidYMid meet" style="filter:brightness(0) invert(1) drop-shadow(0 0 8px #ff2638)"/>
-      <polyline id="route-line" class="route" points=""></polyline>
-      <g id="route-cities" class="city-points"></g>
-    </svg>
-    <div class="map-stats">
-      <div class="map-stat"><strong>13</strong><span>ROUTE STOPS</span></div>
-      <div class="map-stat"><strong>9</strong><span>CITIES</span></div>
-      <div class="map-stat"><strong>3</strong><span>EXPEDITION SUVs</span></div>
+  
+  <div class="car-trackers">
+    <div class="tracker">
+      <div class="car-number">01 / THE LEAD VEHICLE</div>
+      <h3>BOUNCER</h3>
+      <p>MAHINDRA THAR ROXX</p>
+      <span>READY FOR THE ROAD</span>
+    </div>
+
+    <div class="tracker">
+      <div class="car-number">02 / THE CREATOR VEHICLE</div>
+      <h3>GOOGLY</h3>
+      <p>MAHINDRA SCORPIO-N</p>
+      <span>READY FOR THE ROAD</span>
+    </div>
+
+    <div class="tracker">
+      <div class="car-number">03 / THE EXPLORER VEHICLE</div>
+      <h3>YORKER</h3>
+      <p>MAHINDRA XUV700</p>
+      <span>READY FOR THE ROAD</span>
     </div>
   </div>
-  <p class="note">Proposed route concept • Subject to official IPL 2027 fixtures</p>
-</section>
 
-<section class="story-section" id="journey">
-  <div class="kicker">MORE THAN A ROAD TRIP</div>
-  <h2>THE ROAD IS <span>OUR STORY.</span></h2>
-  <p class="lead">From the first ignition to the final stadium roar, every city becomes a new chapter.</p>
-  <div class="feature-grid">
-    <article class="feature"><h3>ROAD IN</h3><p>Highways, landscapes, pit stops and the stories that happen between destinations.</p></article>
-    <article class="feature"><h3>FOOD & FLAVOURS</h3><p>Local favourites, street food, hidden gems and regional discoveries in every city.</p></article>
-    <article class="feature"><h3>NIGHTLIFE & CULTURE</h3><p>City lights, local culture, people and experiences after the sun goes down.</p></article>
-    <article class="feature"><h3>MATCHDAY</h3><p>The build-up, the fans, the atmosphere and the unforgettable cricket moments.</p></article>
+
+<div class="control-map animated-map">
+  <div class="map-label">THE PLAYBOLD EXPEDITION • INDIA ROUTE</div>
+  <h3>ONE COUNTRY. THIRTEEN 
+  <div id="expedition-map"></div>
+  <div class="route-status">13 STOPS • 9 CITIES • PROPOSED ROUTE</div>
+  <p class="map-note">Route demonstration • Subject to official IPL 2027 fixtures</p>
+</div>
+
+  <div class="control-footer">
+    WE TRAVEL. WE CREATE. WE CHEER. WE PLAYBOLD!
   </div>
-  <div class="city-grid">
-    <article class="city"><div class="number">CHAPTER 01</div><h3>BENGALURU</h3><p>Where the expedition begins. Our home, our colours, our first kilometres.</p></article>
-    <article class="city"><div class="number">CHAPTER 02</div><h3>GUWAHATI</h3><p>The proposed north-eastern chapter of the road story.</p></article>
-    <article class="city"><div class="number">CHAPTER 03</div><h3>MUMBAI</h3><p>A city of energy, lights and cricket passion.</p></article>
-    <article class="city"><div class="number">CHAPTER 04</div><h3>DELHI</h3><p>Capital roads, local flavours and matchday excitement.</p></article>
-    <article class="city"><div class="number">CHAPTER 05</div><h3>AHMEDABAD</h3><p>A major cricket destination on the proposed route.</p></article>
-    <article class="city"><div class="number">CHAPTER 06</div><h3>LUCKNOW</h3><p>Discovering the city, its food and its cricket crowd.</p></article>
-    <article class="city"><div class="number">CHAPTER 07</div><h3>RAIPUR</h3><p>A new road chapter and a new city to explore.</p></article>
-    <article class="city"><div class="number">CHAPTER 08</div><h3>DHARAMSHALA</h3><p>Mountain roads, dramatic views and a unique cricket setting.</p></article>
-    <article class="city"><div class="number">CHAPTER 09</div><h3>HYDERABAD</h3><p>Food, culture and another chapter in the expedition.</p></article>
-  </div>
-  <div class="city-nav"><a href="#map-section">VIEW ROUTE</a><a href="#social">FOLLOW CITY UPDATES</a></div>
 </section>
 
-<section class="fleet" id="fleet">
-  <div class="kicker">THREE CARS. ONE MISSION.</div>
-  <h2>THE <span>EXPEDITION FLEET</span></h2>
-  <p class="lead">Bouncer. Googly. Yorker. Three machines, one road-bound team.</p>
-  <img class="fleet-photo" src="/1000361983.avif" alt="The three PlayBold Expedition vehicles">
-</section>
-
-<section class="fan">
-  <div class="kicker">THE RED ARMY. ONE FAMILY.</div>
+  <section id="fan-wall" class="fan-wall">
+  <div class="gold">THE RED ARMY. ONE FAMILY.</div>
   <h2>THE <span>RCB FAN WALL</span></h2>
-  <p class="lead">Every journey has a story. Every fan has a voice. This expedition celebrates the people who bring the passion to every city.</p>
+
+  <p class="fan-intro">
+    Every journey has a story. Every fan has a voice.
+    This expedition belongs to all of us.
+    Share the passion. Feel the spirit. PlayBold!
+  </p>
+
   <div class="fan-grid">
-    <article class="fan-card"><h3>ONE TEAM. ONE DREAM.</h3><p>Across cities and states, wherever RCB goes, the Red Army follows.</p></article>
-    <article class="fan-card"><h3>MAKE SOME NOISE!</h3><p>Three cars, countless kilometres and fans united by one team and one passion.</p></article>
+    <div class="fan-card">
+      <h3>❤️ ONE TEAM. ONE DREAM.</h3>
+      <p>
+        Across cities, across states, across India —
+        wherever RCB goes, the Red Army follows.
+      </p>
+      <div class="fan-signature">UNITED BY RCB</div>
+    </div>
+
+    <div class="fan-card">
+      <h3>🏏 MAKE SOME NOISE!</h3>
+      <p>
+        Three cars, countless kilometres and millions
+        of passionate fans cheering for one team.
+      </p>
+      <div class="fan-signature">THE PLAYBOLD SPIRIT</div>
+    </div>
   </div>
-  <p class="kicker" style="margin-top:32px">YOUR VOICE. YOUR TEAM. YOUR EXPEDITION.</p>
+
+  <div class="fan-call">
+    YOUR VOICE. YOUR TEAM. YOUR EXPEDITION.
+  </div>
+  </section>
+  <section class="cars">
+<div class="gold">THREE CARS. ONE MISSION.</div>
+<h2>THE <span>EXPEDITION FLEET</span></h2>
+<img src="1000361983.avif" alt="Three expedition vehicles">
+<p style="color:#aaa;margin-top:20px">Our journey across India, one destination at a time.</p>
+</section>
+<section id="sponsors" class="sponsor-zone">
+  <div class="gold">YOUR BRAND. OUR JOURNEY.</div>
+
+  <h2>PARTNER WITH THE <span>EXPEDITION</span></h2>
+
+  <p class="sponsor-intro">
+    Be part of India's most exciting cricket road-trip adventure.
+    Join The PlayBold Expedition 2027 and take your brand
+    across India, following Royal Challengers Bengaluru.
+  </p>
+
+  <div class="sponsor-grid">
+    <div class="sponsor-card">
+      <h3>01 / NATIONAL REACH</h3>
+      <p>Connect with cricket fans and audiences across multiple Indian cities.</p>
+    </div>
+
+    <div class="sponsor-card">
+      <h3>02 / CONTENT PARTNERSHIP</h3>
+      <p>Feature your brand through travel stories, videos, reels and expedition updates.</p>
+    </div>
+
+    <div class="sponsor-card">
+      <h3>03 / BRAND VISIBILITY</h3>
+      <p>Explore brand integration opportunities across our three expedition vehicles and digital platforms.</p>
+    </div>
+  </div>
+
+  <div class="sponsor-message">
+    THREE CARS. ONE TEAM. ENDLESS POSSIBILITIES.
+  </div>
+
+  <a href="#contact" class="sponsor-button">BECOME A PARTNER</a>
+</section>
+<section class="playbold-banner">
+<h2>#PLAYBOLD</h2>
+<p>THE ROAD IS OURS. THE JOURNEY IS EVERYTHING.</p>
+</section>
+<section class="story" id="journey">
+<div class="gold">MORE THAN A ROAD TRIP</div>
+<h2>THIS IS OUR <span>JOURNEY</span></h2>
+<p>Following RCB's IPL 2027 journey, exploring India's highways, cities, cultures, food and unforgettable cricket moments.</p>
+<div class="story-grid">
+<div class="story-card">
+<h3>THE CRICKET</h3>
+<p>Following RCB across the country, celebrating every match and every moment.</p>
+</div>
+<div class="story-card">
+<h3>THE ROADS</h3>
+<p>Epic drives, highways, landscapes and unforgettable road-trip experiences.</p>
+</div>
+<div class="story-card">
+<h3>THE CULTURE</h3>
+<p>Discovering local food, people, traditions and stories from every destination.</p>
+</div>
+<div class="story-card">
+<h3>THE CONTENT</h3>
+<p>Creating cinematic videos, reels, photographs and exclusive expedition stories.</p>
+</div>
+</div>
+</section>
+<div id="expedition-map"></div>
+<section id="expedition-route" style="background:#090909;padding:85px 6%;text-align:center;">
+  <div style="color:#ffbd00;font-size:13px;letter-spacing:4px;font-weight:bold;">ACROSS INDIA. ONE CRICKET JOURNEY.</div>
+
+  <h2 style="font-size:clamp(32px,5vw,52px);margin:22px 0;">THE <span style="color:#ffbd00;">EXPEDITION ROUTE</span></h2>
+
+  <p style="max-width:750px;margin:0 auto 35px;color:#bbb;line-height:1.9;">
+    Three cars. Multiple cities. Thousands of kilometres.
+    Following the passion of Royal Challengers Bengaluru across India.
+  </p>
+
+  <div style="background:#171717;border:1px solid #383838;border-radius:12px;padding:30px 15px;max-width:850px;margin:auto;">
+    <div style="color:#ffbd00;font-size:13px;letter-spacing:3px;margin-bottom:25px;">OUR PROPOSED ROAD JOURNEY</div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;">
+      <span style="background:#a90012;padding:13px 19px;border-radius:6px;font-weight:bold;">BENGALURU</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">GUWAHATI</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">MUMBAI</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#a90012;padding:13px 19px;border-radius:6px;">BENGALURU</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">DELHI</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">AHMEDABAD</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">LUCKNOW</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">RAIPUR</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">DHARAMSHALA</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">HYDERABAD</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#252525;padding:13px 19px;border-radius:6px;">DHARAMSHALA</span>
+      <span style="color:#ffbd00;">→</span>
+      <span style="background:#a90012;padding:13px 19px;border-radius:6px;">AHMEDABAD</span>
+    </div>
+
+    <p style="color:#ffbd00;margin-top:30px;font-weight:bold;letter-spacing:2px;">#DRIVEBOLD &nbsp; #PLAYBOLD</p>
+  </div>
+
+  <p style="font-size:12px;color:#777;margin-top:20px;">Proposed route concept. Final destinations and sequence subject to the official IPL 2027 fixtures.</p>
 </section>
 
 <section class="crew" id="crew">
-  <div class="kicker">THE PEOPLE BEHIND THE JOURNEY</div>
-  <h2>MEET THE <span>CREW</span></h2>
-  <p class="lead">Presenters, creators, photographers, cinematographers, editors and storytellers united by one passion. Crew profiles will be introduced as roles are confirmed.</p>
-  <p class="kicker" style="margin-top:25px">#DRIVEBOLD &nbsp; #PLAYBOLD</p>
+<div class="gold">THE PEOPLE BEHIND THE JOURNEY</div>
+<h2>MEET THE <span>CREW</span></h2>
+<p style="color:#bbb;line-height:1.8">Creators, presenters, photographers, cinematographers and storytellers united by one passion.</p>
+<p style="color:#ffbd00;margin-top:20px;font-weight:bold">#DriveBold &nbsp; #PlayBold</p>
 </section>
 
-<section class="sponsor" id="sponsors">
-  <div class="kicker">YOUR BRAND. OUR JOURNEY.</div>
-  <h2>PARTNER WITH THE <span>EXPEDITION</span></h2>
-  <p class="lead">Bring your brand into a nationwide road-trip storytelling experience through travel content, creator integrations and expedition moments.</p>
-  <div class="sponsor-grid">
-    <article class="sponsor-card"><h3>NATIONAL REACH</h3><p>Connect with cricket and travel audiences across multiple Indian cities.</p></article>
-    <article class="sponsor-card"><h3>CONTENT PARTNERSHIP</h3><p>Explore brand features through road stories, videos, reels and updates.</p></article>
-    <article class="sponsor-card"><h3>BRAND VISIBILITY</h3><p>Discuss vehicle, travel, hospitality and digital campaign integrations.</p></article>
-  </div>
-  <a class="btn" href="#contact">BUILD A BRAND PARTNERSHIP</a>
-</section>
-
-<section class="banner"><h2>#PLAYBOLD</h2><p>THE ROAD IS OURS. THE JOURNEY IS EVERYTHING.</p></section>
-
-<section class="social" id="social">
-  <div class="kicker">STAY CONNECTED</div>
-  <h2>FOLLOW THE <span>EXPEDITION</span></h2>
-  <p class="lead">Every mile. Every match. Every moment.</p>
-  <div class="social-links">
-    <a href="https://youtube.com/@theplayboldexpeditionrcb?si=CRUPfxaBSXv4Q8mt" target="_blank" rel="noopener">YOUTUBE</a>
-    <a href="https://www.instagram.com/rcbtheplayboldexpedition?rpxt=MXN4bDFuNjB0eDk4Zg==" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.threads.com/@rcbtheplayboldexpedition?invite=0" target="_blank" rel="noopener">THREADS</a>
-    <a href="https://x.com/ThePlayBoldExp" target="_blank" rel="noopener">X</a>
-    <a href="https://t.me/theplayboldexpedition2027" target="_blank" rel="noopener">TELEGRAM</a>
-    <a href="https://www.facebook.com/share/1E88Bvzvdh/" target="_blank" rel="noopener">FACEBOOK</a>
-    <a href="https://whatsapp.com/channel/0029VbChNk60LKZLacEexj12" target="_blank" rel="noopener">WHATSAPP</a>
-  </div>
+<section class="sponsor">
+<div class="gold">LET'S DRIVE TOGETHER</div>
+<h2>PARTNER WITH <span>US</span></h2>
+<p>Join The PlayBold Expedition 2027 as a brand partner. Be part of an extraordinary nationwide cricket and travel experience connecting millions of passionate fans.</p>
+  
 </section>
 
 <section class="contact" id="contact">
-  <div class="kicker">THE JOURNEY STARTS HERE</div>
-  <h2>LET'S MAKE HISTORY, <span>ONE MILE AT A TIME.</span></h2>
-  <p class="lead">We travel. We create. We cheer. We PlayBold!</p>
-  <a class="btn" href="#social">FOLLOW THE EXPEDITION</a>
+<div class="gold">THE JOURNEY STARTS HERE</div>
+<h2>STAY <span>CONNECTED</span></h2>
+<p style="color:#bbb">Follow our journey. Experience every road. Live every moment.</p>
+<a class="btn" href="#social">FOLLOW THE EXPEDITION</a>
 </section>
+
 <footer>
-  <strong>THE PLAYBOLD EXPEDITION 2027</strong><br>
-  THE ROAD IS OUR PLAYGROUND.<br>#DriveBold #PlayBold<br>
-  Independent fan-led expedition. Not an official RCB website or endorsement.<br>
-  © 2027 The PlayBold Expedition. All Rights Reserved.
+THE PLAYBOLD EXPEDITION 2027<br>
+<span>THE ROAD IS OUR PLAYGROUND.</span><br>
+#DriveBold #PlayBold<br>
+© 2027 The PlayBold Expedition. All Rights Reserved.
 </footer>
+<section id="vehicles">
+ <div class="vehicle-heading">
+  <h2>THREE MACHINES. ONE MISSION.</h2>
+  <p>MEET THE PLAYBOLD EXPEDITION FLEET</p>
+ </div> <div class="vehicle-card">
+  <h3>01. BOUNCER</h3>
+   <img src="bouncer-thar-roxx.webp" alt="BOUNCER - Mahindra Thar ROXX">
+  <p>MAHINDRA THAR ROXX</p>
+ </div><div class="vehicle-card">
+  <h3>02. GOOGLY</h3>
+   <img src="googly-scorpio-n.webp" alt="GOOGLY - Mahindra Scorpio-N">
+  <p>MAHINDRA SCORPIO-N</p>
+ </div><div class="vehicle-card">
+  <h3>03. YORKER</h3>
+   <img src="yorker-xuv700.webp" alt="YORKER - Mahindra XUV700">
+  <p>MAHINDRA XUV700</p>
+ </div>
+</section>
+
+<section id="social" style="padding:70px 20px;background:#080808;text-align:center;">
+  <div style="color:#d4af37;letter-spacing:3px;font-size:13px;">STAY CONNECTED</div>
+  <h2 style="color:#fff;font-size:32px;margin:15px 0;">FOLLOW THE <span style="color:#d4af37;">EXPEDITION</span></h2>
+  <p style="color:#aaa;margin-bottom:35px;">Every mile. Every match. Every moment.</p>
+
+  <style>
+    .social-icon-link {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+      transition:transform .25s ease, filter .25s ease;
+    }
+    .social-icon-link:hover {
+      transform:translateY(-5px) scale(1.12);
+      filter:drop-shadow(0 0 9px #d4af37);
+    }
+    .social-icon-link img {
+      width:34px;
+      height:34px;
+      display:block;
+    }
+  </style>
+
+  <div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px;max-width:850px;margin:auto;">
+
+    <a class="social-icon-link" href="https://youtube.com/@theplayboldexpeditionrcb?si=CRUPfxaBSXv4Q8mt" target="_blank" rel="noopener" aria-label="YouTube">
+      <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube">
+    </a>
+
+    <a class="social-icon-link" href="https://www.instagram.com/rcbtheplayboldexpedition?rpxt=MXN4bDFuNjB0eDk4Zg==" target="_blank" rel="noopener" aria-label="Instagram">
+      <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+    </a>
+
+    <a class="social-icon-link" href="https://www.threads.com/@rcbtheplayboldexpedition?invite=0" target="_blank" rel="noopener" aria-label="Threads">
+      <img src="https://cdn.simpleicons.org/threads/FFFFFF" alt="Threads">
+    </a>
+
+    <a class="social-icon-link" href="https://x.com/ThePlayBoldExp" target="_blank" rel="noopener" aria-label="X">
+      <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
+    </a>
+
+    <a class="social-icon-link" href="https://t.me/theplayboldexpedition2027" target="_blank" rel="noopener" aria-label="Telegram">
+      <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram">
+    </a>
+
+    <a class="social-icon-link" href="https://www.facebook.com/share/1E88Bvzvdh/" target="_blank" rel="noopener" aria-label="Facebook">
+      <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
+    </a>
+
+    <a class="social-icon-link" href="https://whatsapp.com/channel/0029VbChNk60LKZLacEexj12" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+    </a>
+  </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-(() => {
-  const stops = [
-    [12.9716,77.5946,"Bengaluru"],[26.1445,91.7362,"Guwahati"],
-    [19.0760,72.8777,"Mumbai"],[12.9716,77.5946,"Bengaluru"],
-    [28.6139,77.2090,"Delhi"],[23.0225,72.5714,"Ahmedabad"],
-    [26.8467,80.9462,"Lucknow"],[21.2333,81.6333,"Raipur"],
-    [32.1500,76.3167,"Dharamshala"],[17.3850,78.4867,"Hyderabad"],
-    [32.1500,76.3167,"Dharamshala"],[23.0225,72.5714,"Ahmedabad"],
-    [12.9716,77.5946,"Bengaluru"]
-  ];
-  const project = ([lat,lon]) => [100+(lon-68)*13.2,610-(lat-6)*18];
-  const pts = stops.map(s=>project(s));
-  const route = document.getElementById("route-line");
-  const group = document.getElementById("route-cities");
-  if(route && group){
-    route.setAttribute("points",pts.map(p=>p.join(",")).join(" "));
-    const ns="http://www.w3.org/2000/svg";
-    stops.forEach((s,i)=>{
-      const [x,y]=pts[i];
-      const c=document.createElementNS(ns,"circle");
-      c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","5.5");group.appendChild(c);
-      const t=document.createElementNS(ns,"text");
-      t.setAttribute("x",x+8);t.setAttribute("y",y-8);t.textContent=s[2];group.appendChild(t);
-    });
+
+const stops = [
+  [12.9716,77.5946,"1. Bengaluru"],
+  [26.1445,91.7362,"2. Guwahati"],
+  [19.0760,72.8777,"3. Mumbai"],
+  [12.9716,77.5946,"4. Bengaluru"],
+  [28.6139,77.2090,"5. Delhi"],
+  [23.0225,72.5714,"6. Ahmedabad"],
+  [26.8467,80.9462,"7. Lucknow"],
+  [21.2333,81.6333,"8. Raipur"],
+  [32.1500,76.3167,"9. Dharamshala"],
+  [17.3850,78.4867,"10. Hyderabad"],
+  [32.1500,76.3167,"11. Dharamshala"],
+  [23.0225,72.5714,"12. Ahmedabad"],
+  [12.9716,77.5946,"13. Bengaluru"]
+];
+
+const mapBox = document.getElementById("expedition-map");
+if (!mapBox) {
+  console.error("Expedition map container not found");
+} else {
+mapBox.innerHTML = `
+<div class="india-map-layout">
+  <svg class="india-map-art" viewBox="0 0 700 650" role="img" aria-label="Stylized India expedition route">
+    <defs>
+      <filter id="goldGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="redGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <image href="https://raw.githubusercontent.com/addi030281/theplayboldexpedition/main/India_outline.svg" x="0" y="0" width="700" height="650" preserveAspectRatio="xMidYMid meet" style="filter:brightness(0) invert(1) drop-shadow(0 0 5px white) drop-shadow(0 0 12px #ff2638);"/>
+    <polyline id="route-path" class="route-line" points=""/>
+    <g id="city-points" class="city-points"></g>
+    <g id="moving-car" class="moving-car">
+      <rect x="-17" y="-8" width="34" height="13" rx="5" fill="#fff"/>
+      <path d="M-10 -8 L-5 -16 L9 -16 L15 -8" fill="#fff" stroke="#111" stroke-width="2"/>
+      <rect x="-7" y="-14" width="13" height="5" rx="1" fill="#a71925"/>
+      <circle cx="-10" cy="7" r="4" fill="#111" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="11" cy="7" r="4" fill="#111" stroke="#fff" stroke-width="1.5"/>
+    </g>
+  </svg> 
+  <div class="map-stats">
+    <div class="map-stat"><strong>13</strong><span>ROUTE STOPS</span></div>
+    <div class="map-stat"><strong>9</strong><span>CITIES</span></div>
+    <div class="map-stat"><strong>3</strong><span>EXPEDITION SUVs</span></div>
+  </div>
+</div>`;
+const svgNS = "http://www.w3.org/2000/svg";
+
+const project = ([lat, lon]) => [
+  100 + (lon - 68) * 13.2,
+  610 - (lat - 6) * 18
+];
+
+const points = stops.map(s => project(s));
+
+const route = document.getElementById("route-path");
+route.setAttribute("points", points.map(p => p.join(",")).join(" "));
+const cityGroup = document.getElementById("city-points");
+
+stops.forEach((s, i) => {
+  const p = points[i];
+
+  const circle = document.createElementNS(svgNS, "circle");
+  circle.setAttribute("cx", p[0]);
+  circle.setAttribute("cy", p[1]);
+  circle.setAttribute("r", "6");
+  cityGroup.appendChild(circle);
+
+  const label = document.createElementNS(svgNS, "text");
+  label.setAttribute("x", p[0] + 9);
+  label.setAttribute("y", p[1] - 9);
+  label.textContent = s[2].replace(/^\d+\.\s*/, "");
+  cityGroup.appendChild(label);
+});
+
+const car = document.getElementById("moving-car");
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function driveRoute() {
+  while (true) {
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i], b = points[i + 1];
+
+      for (let t = 0; t <= 1; t += 0.015) {
+        const x = a[0] + (b[0] - a[0]) * t;
+        const y = a[1] + (b[1] - a[1]) * t;
+
+        car.setAttribute("transform", `translate(${x} ${y})`);
+        await wait(45);
+      }
+
+      await wait(1000);
+    }
+
+    await wait(1500);
   }
-})();
+}
+
+driveRoute();
+}
 </script>
 </body>
 </html>
