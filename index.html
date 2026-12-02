@@ -888,19 +888,24 @@ THE PLAYBOLD EXPEDITION 2027<br>
       height:34px;
       display:block;
     }
-    /* PLAYBOLD SECTION HASHTAG BANNERS */
 .section-hashtag {
-  background: #d71920;
-  color: #080808;
+  position: relative;
+  left: 50%;
   width: 100vw;
-  margin-left: calc(50% - 50vw);
+  margin-left: -50vw;
+  background: #d71920;
+  color: #000;
   padding: 22px 5%;
   box-sizing: border-box;
+  text-align: center;
   font-size: clamp(28px, 5vw, 54px);
   font-weight: 900;
   letter-spacing: 1px;
-  text-transform: uppercase;
   line-height: 1.1;
+}
+
+.section-hashtag.white {
+  color: #fff;
 }
   </style>
 
