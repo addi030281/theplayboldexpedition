@@ -1,1 +1,418 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayBold Control Room</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--gold:#d4af37;--bg:#090909;--panel:#151515;--muted:#999}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.gold{color:var(--gold)}
+#login{max-width:410px;margin:12vh auto;padding:30px;background:var(--panel);border:1px solid #383020;border-radius:14px}
+#login h1{text-align:center;color:var(--gold);letter-spacing:3px}
+#login p{text-align:center;color:#aaa}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#222;color:white;border:1px solid #444;border-radius:6px}
+label{font-size:13px;color:#ccc}
+button{background:var(--gold);color:#111;border:0;border-radius:6px;padding:12px 17px;font-weight:bold}
+button.secondary{background:#292929;color:white}
+button.danger{background:#8c2929;color:white}
+button:disabled{opacity:.5}
+#app{display:none}
+header{padding:19px 24px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:var(--gold);letter-spacing:2px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+nav{background:#111;padding:16px;border-right:1px solid #292929}
+nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#ccc}
+nav button.active,nav button:hover{background:#292929;color:var(--gold)}
+main{padding:25px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.stat,.panel{background:var(--panel);border:1px solid #292929;border-radius:10px;padding:17px}
+.stat strong{display:block;font-size:27px;color:var(--gold);margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #333;font-size:13px}
+td img{width:55px;height:45px;object-fit:cover;border-radius:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px;font-size:12px}
+#editor{display:none;position:fixed;inset:0;background:#000c;z-index:5;overflow:auto;padding:20px}
+.dialog{max-width:560px;margin:25px auto;background:#181818;border:1px solid #555;border-radius:12px;padding:22px}
+.dialog h2{color:var(--gold)}
+#message{color:var(--gold);margin:12px 0}
+.small{font-size:12px;color:#999}
+@media(max-width:650px){
+.layout{grid-template-columns:1fr}
+nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #333;padding:8px}
+nav button{min-width:max-content;width:auto;margin:3px}
+main{padding:14px}
+header{padding:15px}
+table{min-width:650px}
+.tablewrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+<h1>PLAYBOLD</h1>
+<p>EXPEDITION 2027 · CONTROL ROOM</p>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Admin password">
+<button style="width:100%">SECURE LOGIN</button>
+</form>
+<div id="loginMessage"></div>
+</section>
+
+<div id="app">
+<header>
+<h2>PLAYBOLD <span style="color:white">CONTROL ROOM</span></h2>
+<button class="secondary" id="logout">Logout</button>
+</header>
+<div class="layout">
+<nav id="nav">
+<button class="active" data-page="dashboard">⌂ Dashboard</button>
+<button data-page="gallery">▧ Photo Gallery</button>
+<button data-page="videos">▶ Videos & Reels</button>
+<button data-page="stories">▤ News & Stories</button>
+<button data-page="destinations">⌖ Journey & Destinations</button>
+<button data-page="vehicles">🚘 Our Cars</button>
+<button data-page="team">♙ Team Members</button>
+<button data-page="sponsors">★ Sponsors</button>
+<button data-page="social_links">◎ Social Media Links</button>
+</nav>
+<main>
+<div id="content"></div>
+</main>
+</div>
+</div>
+
+<div id="editor">
+<div class="dialog">
+<div class="top">
+<h2 id="editorTitle">Add content</h2>
+<button class="secondary" id="closeEditor">✕</button>
+</div>
+<form id="recordForm"></form>
+<div id="formMessage"></div>
+</div>
+</div>
+
+<script>
+const {createClient}=supabase;
+
+const db=createClient(
+'https://fsibruqiwhvprewicsxj.supabase.co',
+'sb_publishable_IR8qKPNToqKAWJRbBK53fg_GylxqFSQ'
+);
+
+const configs={
+gallery:{
+title:'Photo Gallery',
+fields:[
+['title','Title','text',true],
+['caption','Caption','textarea'],
+['image_url','Image URL','image',true],
+['category','Category','text'],
+['display_order','Display order','number'],
+['is_published','Published','checkbox']
+]},
+videos:{
+title:'Videos & Reels',
+fields:[
+['title','Title','text',true],
+['description','Description','textarea'],
+['video_url','Video URL','text',true],
+['thumbnail_url','Thumbnail image','image'],
+['platform','Platform','text'],
+['is_published','Published','checkbox']
+]},
+stories:{
+title:'News & Stories',
+fields:[
+['title','Title','text',true],
+['content','Story content','textarea'],
+['cover_image','Cover image','image'],
+['published_at','Publish date','date'],
+['is_published','Published','checkbox']
+]},
+destinations:{
+title:'Journey Destinations',
+fields:[
+['city','City','text',true],
+['state','State','text'],
+['description','Description','textarea'],
+['image_url','Image','image'],
+['display_order','Display order','number'],
+['is_published','Published','checkbox']
+]},
+vehicles:{
+title:'Our Expedition Cars',
+fields:[
+['name','Car name','text',true],
+['description','Description','textarea'],
+['image_url','Car image','image'],
+['display_order','Display order','number'],
+['is_published','Published','checkbox']
+]},
+team:{
+title:'Team Members',
+fields:[
+['name','Name','text',true],
+['role','Role','text'],
+['bio','Biography','textarea'],
+['image_url','Profile photo','image'],
+['display_order','Display order','number'],
+['is_published','Published','checkbox']
+]},
+sponsors:{
+title:'Sponsors',
+fields:[
+['name','Sponsor name','text',true],
+['logo_url','Sponsor logo','image'],
+['website_url','Website URL','text'],
+['description','Description','textarea'],
+['display_order','Display order','number'],
+['is_published','Published','checkbox']
+]},
+social_links:{
+title:'Social Media Links',
+fields:[
+['platform','Platform','text',true],
+['url','Social media URL','text',true],
+['is_published','Visible','checkbox']
+]}
+};
+
+let currentPage='dashboard';
+let editingId=null;
+let currentUser=null;
+let records=[];
+
+const $=id=>document.getElementById(id);
+
+function safe(value){
+return String(value??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+async function verifyAdmin(user){
+const {data,error}=await db
+.from('admin_users')
+.select('user_id')
+.eq('user_id',user.id)
+.maybeSingle();
+if(error) throw error;
+if(!data) throw new Error('This account is not an approved PlayBold administrator.');
+}
+
+async function openApp(user){
+currentUser=user;
+await verifyAdmin(user);
+$('login').style.display='none';
+$('app').style.display='block';
+await showPage('dashboard');
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+$('loginMessage').textContent='Checking credentials...';
+const {data,error}=await db.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+if(error){
+$('loginMessage').textContent=error.message;
+return;
+}
+try{
+await openApp(data.user);
+}catch(err){
+await db.auth.signOut();
+$('loginMessage').textContent=err.message;
+}
+});
+
+$('logout').onclick=async()=>{
+await db.auth.signOut();
+location.reload();
+};
+
+$('nav').addEventListener('click',async e=>{
+const btn=e.target.closest('[data-page]');
+if(!btn)return;
+$('nav').querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+await showPage(btn.dataset.page);
+});
+
+async function showPage(page){
+currentPage=page;
+if(page==='dashboard'){
+$('content').innerHTML=`
+<h1 class="gold">Welcome to PlayBold</h1>
+<p class="small">THE PLAYBOLD EXPEDITION 2027 · ADMINISTRATION</p>
+<div class="stats" id="stats">Loading dashboard...</div>
+<div class="panel">
+<h3>Control Room</h3>
+<p>Manage your photos, videos, stories, destinations, vehicles, team and sponsors from one place.</p>
+<p class="small">Changes are saved to Supabase. Your public website must be connected to these tables separately to display them.</p>
+</div>`;
+const counts=await Promise.all(
+Object.keys(configs).map(async t=>{
+const {count,error}=await db.from(t).select('*',{count:'exact',head:true});
+return [t,error?0:count];
+}));
+$('stats').innerHTML=counts.map(([t,n])=>
+`<div class="stat">${safe(configs[t].title)}<strong>${n}</strong></div>`
+).join('');
+return;
+}
+await loadRecords();
+}
+
+async function loadRecords(){
+const config=configs[currentPage];
+$('content').innerHTML=`
+<div class="top">
+<div><h1 class="gold">${safe(config.title)}</h1>
+<p class="small">Manage your ${safe(config.title.toLowerCase())}</p></div>
+<button id="addRecord">+ Add New</button>
+</div>
+<div id="tableMessage" class="small">Loading...</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Preview</th><th>Title / Name</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody></table></div>`;
+$('addRecord').onclick=()=>openEditor();
+const {data,error}=await db.from(currentPage).select('*').order(
+currentPage==='stories'?'created_at':'display_order',
+{ascending:true}
+);
+if(error){
+$('tableMessage').textContent=error.message;
+return;
+}
+records=data||[];
+$('tableMessage').textContent=records.length+' records';
+$('rows').innerHTML=records.map(r=>{
+const name=r.title||r.name||r.city||r.platform||'Untitled';
+const image=r.image_url||r.cover_image||r.thumbnail_url||r.logo_url;
+const status=r.is_published===false?'Draft':'Published';
+return `<tr>
+<td>${image?`<img src="${safe(image)}" alt="">`:'—'}</td>
+<td>${safe(name)}</td>
+<td>${status}</td>
+<td><div class="actions">
+<button class="secondary" data-edit="${r.id}">Edit</button>
+<button class="danger" data-delete="${r.id}">Delete</button>
+</div></td></tr>`;
+}).join('')||'<tr><td colspan="4">No records yet. Click Add New.</td></tr>';
+
+$('rows').onclick=async e=>{
+const edit=e.target.closest('[data-edit]');
+const del=e.target.closest('[data-delete]');
+if(edit){
+openEditor(records.find(r=>r.id===edit.dataset.edit));
+}
+if(del){
+if(!confirm('Permanently delete this record?'))return;
+const {error}=await db.from(currentPage).delete().eq('id',del.dataset.delete);
+if(error)alert(error.message);
+else await loadRecords();
+}
+};
+}
+
+function openEditor(record=null){
+editingId=record?.id||null;
+$('editorTitle').textContent=editingId?'Edit record':'Add new record';
+const form=$('recordForm');
+form.innerHTML=configs[currentPage].fields.map(([key,label,type,required])=>{
+const value=record?.[key];
+if(type==='checkbox'){
+return `<label><input style="width:auto" type="checkbox" name="${key}" ${value?'checked':''}> ${label}</label><br><br>`;
+}
+if(type==='textarea'){
+return `<label>${label}</label><textarea name="${key}" rows="4">${safe(value)}</textarea>`;
+}
+if(type==='image'){
+return `<label>${label}</label><input name="${key}" value="${safe(value)}" placeholder="Image URL or upload an image"><input type="file" accept="image/*" data-upload="${key}">`;
+}
+return `<label>${label}</label><input name="${key}" type="${type}" value="${safe(value)}" ${required?'required':''}>`;
+}).join('')+`
+<div class="actions">
+<button type="submit">Save Changes</button>
+<button type="button" class="secondary" id="cancelForm">Cancel</button>
+</div>`;
+$('formMessage').textContent='';
+$('editor').style.display='block';
+$('cancelForm').onclick=closeEditor;
+}
+
+function closeEditor(){
+$('editor').style.display='none';
+}
+
+$('closeEditor').onclick=closeEditor;
+
+$('recordForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const form=e.currentTarget;
+const payload={};
+for(const [key,label,type] of configs[currentPage].fields){
+const input=form.elements.namedItem(key);
+if(!input)continue;
+payload[key]=type==='checkbox'?input.checked:input.value.trim();
+if(type==='number')payload[key]=Number(payload[key]||0);
+if(type==='date' && !payload[key])payload[key]=null;
+}
+$('formMessage').textContent='Saving...';
+try{
+for(const input of form.querySelectorAll('[data-upload]')){
+const file=input.files[0];
+if(!file)continue;
+if(!file.type.startsWith('image/'))throw new Error('Please choose an image file.');
+if(file.size>10*1024*1024)throw new Error('Image must be smaller than 10 MB.');
+const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+const path=currentPage+'/'+crypto.randomUUID()+'.'+ext;
+const {error:uploadError}=await db.storage.from('playbold-media').upload(path,file,{upsert:false});
+if(uploadError)throw uploadError;
+const {data}=db.storage.from('playbold-media').getPublicUrl(path);
+payload[input.dataset.upload]=data.publicUrl;
+}
+let result;
+if(editingId){
+result=await db.from(currentPage).update(payload).eq('id',editingId);
+}else{
+result=await db.from(currentPage).insert(payload);
+}
+if(result.error)throw result.error;
+closeEditor();
+await loadRecords();
+}catch(err){
+$('formMessage').textContent=err.message;
+}
+});
+
+(async()=>{
+const {data,error}=await db.auth.getSession();
+if(error)return;
+if(data.session){
+try{await openApp(data.session.user);}
+catch(err){
+await db.auth.signOut();
+$('loginMessage').textContent=err.message;
+}
+}
+})();
+</script>
+</body>
+</html>
+
