@@ -123,17 +123,74 @@ html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#080808;color:white}
 .hero-content{position:relative;z-index:2;padding:25px;max-width:950px}
 .logo{width:75px;height:65px;object-fit:contain}
-  nav{
-display:flex;
-align-items:center;
-justify-content:space-between;
-position:absolute;
-top:0;
-left:0;
-width:100%;
-z-index:10;
-padding:14px 4%;
-  }
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  padding:14px 4%;
+}
+
+.menu-toggle{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  width:46px;
+  height:46px;
+  background:#ff4935;
+  border:0;
+  border-radius:4px;
+  cursor:pointer;
+  padding:10px;
+}
+
+.menu-toggle span{
+  display:block;
+  width:100%;
+  height:3px;
+  background:#fff;
+  border-radius:3px;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:85px;
+  right:4%;
+  min-width:220px;
+  background:#090909;
+  border:1px solid #ff4935;
+  padding:12px 0;
+  flex-direction:column;
+  box-shadow:0 8px 25px #0009;
+}
+
+.dropdown-menu a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:13px 20px;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin:0;
+}
+
+.dropdown-menu a:hover{
+  background:#ff4935;
+  color:#090909;
+}
+
+.dropdown-menu.open{
+  display:flex;
+}
+
 nav a{color:white;text-decoration:none;margin-left:22px;font-size:12px;font-weight:bold;letter-spacing:1px}
 .hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .hero video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
@@ -594,16 +651,28 @@ background:#ff4935;
 </head>
 <body>
 
-<nav>
-<img class="logo" src="file_00000000cd248211bdb299b2bfe33141.png" alt="PlayBold Logo">
-<div>
-<a href="#home">HOME</a>
-<a href="#journey">JOURNEY</a>
-<a href="#fleet">FLEET</a>
-<a href="#social">SOCIAL</a>
-<a href="#crew">TEAM</a>
-<a href="#contact">CONTACT</a>
-</div>
+
+<nav class="main-nav">
+  <img class="logo" src="file_00000000cd248211bdb299b2bfe33141.png" alt="PlayBold Logo">
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="dropdown-menu" id="dropdownMenu">
+    <a href="#home">HOME</a>
+    <a href="#journey">THE JOURNEY</a>
+    <a href="#control-room">THE ROUTE</a>
+    <a href="#expedition-route">THE EXPEDITION ROUTE</a>
+    <a href="#fan-wall">THE FANS</a>
+    <a href="#fleet">OUR VEHICLES</a>
+    <a href="#social">SOCIAL</a>
+    <a href="#sponsors">SPONSORS</a>
+    <a href="#crew">THE TEAM</a>
+    <a href="#contact">CONTACT</a>
+  </div>
 </nav>
 
 <header class="hero" id="home">
@@ -1108,7 +1177,21 @@ async function driveRoute() {
 
 driveRoute();
 }
-  
+ const menuToggle = document.getElementById("menuToggle");
+const dropdownMenu = document.getElementById("dropdownMenu");
+
+menuToggle.addEventListener("click", function () {
+  dropdownMenu.classList.toggle("open");
+  const isOpen = dropdownMenu.classList.contains("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+dropdownMenu.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    dropdownMenu.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+}); 
 </script>
 </body>
 </html>
