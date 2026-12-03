@@ -641,7 +641,12 @@ background:#ff4935;
     letter-spacing: 1px;
   }
 }
-
+/* PREVENT HORIZONTAL PAGE OVERFLOW */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
