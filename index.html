@@ -652,6 +652,17 @@ html, body {
   width: calc(100% + 40px);
   margin-left: -20px;
 }
+  .read-more .less-text {
+  display: none;
+}
+
+.read-more[open] .more-text {
+  display: none;
+}
+
+.read-more[open] .less-text {
+  display: inline;
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -706,7 +717,10 @@ html, body {
   <p>Some journeys are meant to be travelled. Some passions are meant to be lived.</p>
 
   <details class="read-more">
-    <summary>READ MORE...</summary>
+    <summary>
+  <span class="more-text">READ MORE...</span>
+  <span class="less-text">READ LESS</span>
+    </summary>
 
     <p>The PlayBold Expedition 2027 is an extraordinary cricket-inspired road trip and media initiative driven by our love for Royal Challengers Bengaluru, our passion for adventure and our belief in the power of brotherhood.</p>
 
