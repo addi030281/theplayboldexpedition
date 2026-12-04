@@ -1472,7 +1472,39 @@ html, body {
 </div>
 
 <p class="fan-intro">#PlayBold | #DriveBold</p>
+<div id="fan-submission" class="fan-submission">
 
+  <h2>SHARE YOUR FAN STORY</h2>
+  <p>Become a part of The PlayBold Expedition 2027.</p>
+
+  <form id="fanSubmissionForm">
+
+    <input type="text" name="name" placeholder="Your Full Name" required>
+
+    <input type="number" name="age" placeholder="Your Age" min="1" max="120" required>
+
+    <input type="text" name="city" placeholder="Your City" required>
+
+    <input type="text" name="state" placeholder="Your State" required>
+
+    <input type="url" name="instagram" placeholder="Instagram Profile Link">
+
+    <input type="tel" name="whatsapp" placeholder="WhatsApp Number" required>
+
+    <textarea name="story" placeholder="Share your RCB fan story..." rows="6" required></textarea>
+
+    <label for="fanPhoto">Upload Your Photograph</label>
+    <input type="file" id="fanPhoto" name="photo" accept="image/*" required>
+
+    <label>
+      <input type="checkbox" name="consent" required>
+      I give permission for my submission and photograph to be displayed on the Fan Wall if approved.
+    </label>
+
+    <button type="submit">SUBMIT MY FAN STORY</button>
+
+  </form>
+</div>
   </section>
   <section class="cars">
     <h2 class="section-hashtag black">#OUR VEHICLES</h2>
