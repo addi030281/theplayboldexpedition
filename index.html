@@ -660,8 +660,9 @@ html, body {
   width: calc(100% + 40px);
   margin-left: -20px;
 }
-  .read-more > summary {
-  display: inline-block;
+.read-more > summary {
+  display: table;
+  width: auto;
   background: #ff4935;
   color: #fff;
   padding: 12px 22px;
@@ -669,6 +670,10 @@ html, body {
   cursor: pointer;
   font-weight: bold;
   list-style: none;
+}
+
+.read-more > summary::-webkit-details-marker {
+  display: none;
 }
 
 .read-more > summary::-webkit-details-marker {
