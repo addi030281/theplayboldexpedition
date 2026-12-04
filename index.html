@@ -2068,5 +2068,49 @@ if (fanForm) {
   });
 }
       </script>
+  <script>
+async function loadApprovedFanWall() {
+  const gallery = document.getElementById('approvedFanGallery');
+
+  if (!gallery) return;
+
+  gallery.innerHTML = '<p style="color:#ccc;">Loading approved fans...</p>';
+
+  const { data, error } = await fanDB.rpc('get_approved_fan_wall');
+
+  if (error) {
+    gallery.innerHTML = '<p style="color:#ff4935;">Unable to load the Fan Wall. Please try again later.</p>';
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    gallery.innerHTML = '<p style="color:#ccc;">No approved fan stories yet. Check back soon!</p>';
+    return;
+  }
+
+  gallery.innerHTML = data.map(fan => `
+    <div style="background:#100d0d;border:1px solid #49302d;border-radius:10px;padding:18px;margin:15px 0;text-align:left;">
+      <img src="${fan.public_photo_url}" alt="Photo of ${fan.name}"
+        style="width:100%;max-width:220px;height:220px;object-fit:cover;border-radius:8px;display:block;margin-bottom:14px;">
+      <h3 style="color:#ff4935;margin:8px 0;">${escapeFanText(fan.name)}</h3>
+      <p style="color:#aaa;">${escapeFanText(fan.city)}, ${escapeFanText(fan.state)}</p>
+      <p style="color:white;white-space:pre-wrap;">${escapeFanText(fan.fan_story || '')}</p>
+    </div>
+  `).join('');
+}
+
+function escapeFanText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+document.addEventListener('DOMContentLoaded', loadApprovedFanWall);
+  </script>
 </body>
 </html>
