@@ -1469,7 +1469,7 @@ html, body {
 
   <button
   type="button"
-  onclick="alert('Fan Wall button is working');"
+  onclick="document.getElementById('fan-submission').setAttribute('hidden','');document.getElementById('fan-wall-gallery').removeAttribute('hidden');document.getElementById('fan-wall-gallery').scrollIntoView({behavior:'smooth',block:'start'});"
   style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">
   EXPLORE THE FAN WALL
   </button>
