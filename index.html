@@ -742,11 +742,14 @@ html, body {
 
   <p>Some journeys are meant to be travelled. Some passions are meant to be lived.</p>
 
-  <details class="read-more">
-    <summary>
-  <span class="more-text">READ MORE...</span>
-  <span class="less-text">READ LESS</span>
-    <summary>
+
+<button
+  type="button"
+  onclick="const content=this.nextElementSibling;const opening=content.hidden;content.hidden=!opening;this.textContent=opening?'READ LESS':'READ MORE...';"
+  style="background:#ff4935;color:#fff;border:0;padding:12px 28px;border-radius:6px;font-weight:bold;cursor:pointer;"
+>READ MORE...</button>
+
+<div hidden>
 
     <p>The PlayBold Expedition 2027 is an extraordinary cricket-inspired road trip and media initiative driven by our love for Royal Challengers Bengaluru, our passion for adventure and our belief in the power of brotherhood.</p>
 
@@ -758,9 +761,9 @@ html, body {
 
     <a class="btn" href="#journey" style="display:inline-block;background:#ff4935;color:white;padding:12px 20px;margin:30px 8px 0;text-decoration:none;font-weight:bold;letter-spacing:2px;">EXPLORE THE EXPEDITION</a>
 
-<a class="btn" href="#contact" style="display:inline-block;background:#ff4935;color:white;padding:12px 20px;margin:30px 8px 0;text-decoration:none;font-weight:bold;letter-spacing:2px;">BE A PART OF THE JOURNEY</a>
+    <a class="btn" href="#contact" style="display:inline-block;background:#ff4935;color:white;padding:12px 20px;margin:30px 8px 0;text-decoration:none;font-weight:bold;letter-spacing:2px;">BE A PART OF THE JOURNEY</a>
 
-<h3 style="margin-top:24px;">ONE PASSION. MANY ROADS. COUNTLESS STORIES.</h3>
+    <h3 style="margin-top:24px;">ONE PASSION. MANY ROADS. COUNTLESS STORIES.</h3>
 
     <p>Welcome to The PlayBold Expedition 2027.</p>
 
@@ -768,7 +771,8 @@ html, body {
 
     <p>#PlayBold | #DriveBold</p>
 
-  </details>
+</div>
+
 
 </section>
 
