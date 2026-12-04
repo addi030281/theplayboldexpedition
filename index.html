@@ -1460,10 +1460,12 @@ html, body {
 </div>
 
 <div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:25px auto;">
-  <a href="#fan-submission"
-     style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
-    SHARE YOUR FAN STORY
-  </a>
+<button
+  type="button"
+  onclick="document.getElementById('fan-submission').hidden=false;document.getElementById('fan-submission').scrollIntoView({behavior:'smooth',block:'start'});"
+  style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">
+  SHARE YOUR FAN STORY
+</button>
 
   <a href="#fan-wall-gallery"
      style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
