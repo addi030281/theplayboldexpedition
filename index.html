@@ -1082,9 +1082,31 @@ html, body {
   <p style="color:#888;font-size:12px;margin-top:25px;line-height:1.7;">
     PROPOSED ROUTE • ROAD DISTANCES, TRAVEL DATES AND MATCH CONNECTIONS TO BE CONFIRMED AFTER OFFICIAL IPL 2027 FIXTURES.
   </p>
+<!-- EXPEDITION ROADBOOK LEG SELECTOR -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:30px 0;">
 
+  <button onclick="showRoadbookLeg('01')" id="roadbook-btn-01"
+    style="background:#351713;border:2px solid #ff4935;border-radius:8px;padding:16px;text-align:left;cursor:pointer;">
+    <span style="display:block;color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:2px;">LEG 01</span>
+    <span style="display:block;color:#fff;font-size:15px;font-weight:bold;margin-top:7px;">BENGALURU → GUWAHATI</span>
+  </button>
+
+  <button onclick="showRoadbookLeg('02')" id="roadbook-btn-02"
+    style="background:#1b1b1b;border:1px solid #444;border-radius:8px;padding:16px;text-align:left;cursor:pointer;">
+    <span style="display:block;color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:2px;">LEG 02</span>
+    <span style="display:block;color:#fff;font-size:15px;font-weight:bold;margin-top:7px;">GUWAHATI → MUMBAI</span>
+  </button>
+
+  <button onclick="showRoadbookLeg('03')" id="roadbook-btn-03"
+    style="background:#1b1b1b;border:1px solid #444;border-radius:8px;padding:16px;text-align:left;cursor:pointer;">
+    <span style="display:block;color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:2px;">LEG 03</span>
+    <span style="display:block;color:#fff;font-size:15px;font-weight:bold;margin-top:7px;">MUMBAI → BENGALURU</span>
+  </button>
+
+</div>
+<!-- END EXPEDITION ROADBOOK LEG SELECTOR -->
   <!-- LEG 01 - BENGALURU TO GUWAHATI -->
-  <div style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
+<div id="roadbook-leg-01" style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
 
     <div style="color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:3px;">
       THE EXPEDITION ROADBOOK • LEG 01
@@ -1182,7 +1204,7 @@ html, body {
   
 
 <!-- LEG 02 - GUWAHATI TO MUMBAI -->
-<div style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
+<div id="roadbook-leg-02" style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
 
   <div style="color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:3px;">
     THE EXPEDITION ROADBOOK • LEG 02
@@ -1278,7 +1300,7 @@ html, body {
 <!-- END LEG 02 -->
 
 <!-- LEG 03 - MUMBAI TO BENGALURU -->
-<div style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
+<div id="roadbook-leg-03" style="margin:45px auto 20px;padding:25px 20px;border:1px solid #ff4935;border-radius:10px;background:#111;text-align:left;color:#fff;">
 
   <div style="color:#ff4935;font-size:13px;font-weight:bold;letter-spacing:3px;">
     THE EXPEDITION ROADBOOK • LEG 03
@@ -1778,5 +1800,28 @@ dropdownMenu.querySelectorAll("a").forEach(function (link) {
   });
 }); 
 </script>
+  <script>
+function showRoadbookLeg(leg) {
+  const legs = ['01', '02', '03'];
+
+  legs.forEach(function(number) {
+    const card = document.getElementById('roadbook-leg-' + number);
+    const button = document.getElementById('roadbook-btn-' + number);
+
+    if (card) {
+      card.style.display = number === leg ? 'block' : 'none';
+    }
+
+    if (button) {
+      button.style.background = number === leg ? '#351713' : '#1b1b1b';
+      button.style.border = number === leg ? '2px solid #ff4935' : '1px solid #444';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  showRoadbookLeg('01');
+});
+  </script>
 </body>
 </html>
