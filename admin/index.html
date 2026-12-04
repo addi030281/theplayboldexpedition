@@ -315,10 +315,23 @@ $('tableMessage').textContent=error.message;
 return;
 }
 records=data||[];
+  if(currentPage==='fan_submissions'){
+for(const r of records){
+if(r.photograph_url){
+const {data:photoData,error:photoError}=await db.storage
+.from('fan-photos')
+.createSignedUrl(r.photograph_url,3600);
+
+r.previewUrl=photoError?'':photoData.signedUrl;
+}
+}
+  }
 $('tableMessage').textContent=records.length+' records';
 $('rows').innerHTML=records.map(r=>{
 const name=r.title||r.name||r.city||r.platform||'Untitled';
-const image=r.image_url||r.cover_image||r.thumbnail_url||r.logo_url;
+const image=currentPage==='fan_submissions'
+?r.previewUrl
+:(r.image_url||r.cover_image||r.thumbnail_url||r.logo_url);
 const status=currentPage==='fan_submissions'
 ?r.approval_status
 :(r.is_published===false?'Draft':'Published');
