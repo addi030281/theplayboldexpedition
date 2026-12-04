@@ -86,6 +86,7 @@ table{min-width:650px}
 <button data-page="team">♙ Team Members</button>
 <button data-page="sponsors">★ Sponsors</button>
 <button data-page="social_links">◎ Social Media Links</button>
+<button data-page="fan_submissions">♥ Fan Wall Submissions</button>
 </nav>
 <main>
 <div id="content"></div>
@@ -187,6 +188,20 @@ fields:[
 ['platform','Platform','text',true],
 ['url','Social media URL','text',true],
 ['is_published','Visible','checkbox']
+]},
+fan_submissions:{
+title:'Fan Wall Submissions',
+fields:[
+['name','Full Name','text',true],
+['age','Age','number'],
+['city','City','text',true],
+['state','State','text'],
+['instagram_link','Instagram Link','text'],
+['whatsapp_number','WhatsApp Number','text'],
+['fan_story','Fan Story','textarea'],
+['photograph_url','Photograph URL','text'],
+['consent_to_display','Consent to Display','checkbox'],
+['approval_status','Approval Status','text',true]
 ]}
 };
 
@@ -292,7 +307,7 @@ $('content').innerHTML=`
 <tbody id="rows"></tbody></table></div>`;
 $('addRecord').onclick=()=>openEditor();
 const {data,error}=await db.from(currentPage).select('*').order(
-currentPage==='stories'?'created_at':'display_order',
+(currentPage==='stories'||currentPage==='fan_submissions')?'created_at':'display_order',
 {ascending:true}
 );
 if(error){
@@ -304,18 +319,38 @@ $('tableMessage').textContent=records.length+' records';
 $('rows').innerHTML=records.map(r=>{
 const name=r.title||r.name||r.city||r.platform||'Untitled';
 const image=r.image_url||r.cover_image||r.thumbnail_url||r.logo_url;
-const status=r.is_published===false?'Draft':'Published';
+const status=currentPage==='fan_submissions'
+?r.approval_status
+:(r.is_published===false?'Draft':'Published');
 return `<tr>
 <td>${image?`<img src="${safe(image)}" alt="">`:'—'}</td>
 <td>${safe(name)}</td>
 <td>${status}</td>
 <td><div class="actions">
+${currentPage==='fan_submissions'?`<button data-approve="${r.id}">Approve</button><button class="danger" data-reject="${r.id}">Reject</button>`:''}
 <button class="secondary" data-edit="${r.id}">Edit</button>
 <button class="danger" data-delete="${r.id}">Delete</button>
 </div></td></tr>`;
 }).join('')||'<tr><td colspan="4">No records yet. Click Add New.</td></tr>';
 
 $('rows').onclick=async e=>{
+  const approve=e.target.closest('[data-approve]');
+const reject=e.target.closest('[data-reject]');
+
+if(approve||reject){
+const id=(approve||reject).dataset.approve||(approve||reject).dataset.reject;
+const status=approve?'approved':'rejected';
+
+if(!confirm(`Are you sure you want to ${status} this fan submission?`))return;
+
+const {error}=await db.from('fan_submissions')
+.update({approval_status:status})
+.eq('id',id);
+
+if(error)alert(error.message);
+else await loadRecords();
+return;
+}
 const edit=e.target.closest('[data-edit]');
 const del=e.target.closest('[data-delete]');
 if(edit){
