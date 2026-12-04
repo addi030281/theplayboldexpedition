@@ -1472,36 +1472,64 @@ html, body {
 </div>
 
 <p class="fan-intro">#PlayBold | #DriveBold</p>
-<div id="fan-submission" class="fan-submission">
 
-  <h2>SHARE YOUR FAN STORY</h2>
-  <p>Become a part of The PlayBold Expedition 2027.</p>
+<div id="fan-submission" hidden
+     style="background:linear-gradient(145deg,#180909,#080808);border:1px solid #ff4935;border-radius:12px;padding:30px 22px;margin:35px auto;max-width:850px;text-align:left;box-shadow:0 0 25px rgba(255,73,53,0.12);">
+
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="color:#ff4935;font-weight:900;letter-spacing:3px;font-size:13px;">THE PLAYBOLD EXPEDITION 2027</div>
+    <h2 style="color:white;font-size:30px;font-weight:900;margin:12px 0;">JOIN THE <span style="color:#ff4935;">RED ARMY</span></h2>
+    <p style="color:#ccc;font-size:14px;">Your story. Your passion. Your place in our journey.</p>
+    <div style="height:3px;width:65px;background:#ff4935;margin:18px auto;"></div>
+  </div>
 
   <form id="fanSubmissionForm">
 
-    <input type="text" name="name" placeholder="Your Full Name" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">FULL NAME *</label>
+    <input type="text" name="name" placeholder="Enter your full name" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <input type="number" name="age" placeholder="Your Age" min="1" max="120" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">AGE *</label>
+    <input type="number" name="age" placeholder="Your age" min="1" max="120" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <input type="text" name="city" placeholder="Your City" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">CITY *</label>
+    <input type="text" name="city" placeholder="Your city" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <input type="text" name="state" placeholder="Your State" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">STATE *</label>
+    <input type="text" name="state" placeholder="Your state" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <input type="url" name="instagram" placeholder="Instagram Profile Link">
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">INSTAGRAM PROFILE LINK</label>
+    <input type="url" name="instagram" placeholder="https://instagram.com/yourprofile"
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <input type="tel" name="whatsapp" placeholder="WhatsApp Number" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">WHATSAPP NUMBER *</label>
+    <input type="tel" name="whatsapp" placeholder="Include your country code" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-    <textarea name="story" placeholder="Share your RCB fan story..." rows="6" required></textarea>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:16px 0 7px;">YOUR RCB FAN STORY *</label>
+    <textarea name="story" placeholder="Tell us what RCB means to you..." rows="6" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;resize:vertical;"></textarea>
 
-    <label for="fanPhoto">Upload Your Photograph</label>
-    <input type="file" id="fanPhoto" name="photo" accept="image/*" required>
+    <label style="display:block;color:#ff4935;font-weight:bold;margin:20px 0 10px;">UPLOAD YOUR PHOTOGRAPH *</label>
+    <input type="file" id="fanPhoto" name="photo" accept="image/*" required
+      style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px dashed #ff4935;border-radius:6px;padding:14px;">
 
-    <label>
-      <input type="checkbox" name="consent" required>
-      I give permission for my submission and photograph to be displayed on the Fan Wall if approved.
+    <label style="display:flex;align-items:flex-start;gap:10px;color:#ddd;font-size:13px;line-height:1.6;margin:22px 0;">
+      <input type="checkbox" name="consent" required style="margin-top:4px;accent-color:#ff4935;">
+      I give permission for my story and photograph to be displayed on the Fan Wall if approved by the expedition team.
     </label>
 
-    <button type="submit">SUBMIT MY FAN STORY</button>
+    <p style="color:#999;font-size:12px;text-align:center;margin:15px 0 22px;">
+      All submissions are subject to review and approval before publication.
+    </p>
+
+    <button type="submit"
+      style="display:block;width:100%;background:#ff4935;color:white;border:0;border-radius:6px;padding:16px;font-size:16px;font-weight:900;letter-spacing:1px;cursor:pointer;">
+      SUBMIT MY FAN STORY
+    </button>
 
   </form>
 </div>
