@@ -1990,5 +1990,83 @@ document.addEventListener('DOMContentLoaded', function() {
   showRoadbookLeg('01');
 });
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const fanDB = window.supabase.createClient(
+  'https://fsibruqiwhvprewicsxj.supabase.co',
+  'sb_publishable_IR8qKPNToqKAWJRbBK53fg_GylxqFSQ'
+);
+
+const fanForm = document.getElementById('fanSubmissionForm');
+
+if (fanForm) {
+  fanForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const button = fanForm.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+    const photo = fanForm.elements.namedItem('photo').files[0];
+
+    try {
+      button.disabled = true;
+      button.textContent = 'SUBMITTING...';
+
+      if (!photo) throw new Error('Please select your photograph.');
+
+      if (!['image/jpeg','image/png','image/webp'].includes(photo.type)) {
+        throw new Error('Please upload a JPG, PNG or WebP image.');
+      }
+
+      if (photo.size > 5 * 1024 * 1024) {
+        throw new Error('Photograph must be smaller than 5 MB.');
+      }
+
+      const extension = {
+        'image/jpeg':'jpg',
+        'image/png':'png',
+        'image/webp':'webp'
+      }[photo.type];
+
+      const photoPath = 'submissions/' + crypto.randomUUID() + '.' + extension;
+
+      const {error: uploadError} = await fanDB.storage
+        .from('fan-photos')
+        .upload(photoPath, photo, {
+          contentType: photo.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const {error: insertError} = await fanDB
+        .from('fan_submissions')
+        .insert({
+          name: fanForm.elements.namedItem('name').value.trim(),
+          age: Number(fanForm.elements.namedItem('age').value),
+          city: fanForm.elements.namedItem('city').value.trim(),
+          state: fanForm.elements.namedItem('state').value.trim(),
+          instagram_link: fanForm.elements.namedItem('instagram').value.trim(),
+          whatsapp_number: fanForm.elements.namedItem('whatsapp').value.trim(),
+          fan_story: fanForm.elements.namedItem('story').value.trim(),
+          photograph_url: photoPath,
+          consent_to_display: fanForm.elements.namedItem('consent').checked,
+          approval_status: 'pending'
+        });
+
+      if (insertError) throw insertError;
+
+      fanForm.reset();
+      alert('Thank you! Your RCB fan story has been submitted for review.');
+
+    } catch (error) {
+      alert('Submission failed: ' + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+}
+      </script>
 </body>
 </html>
