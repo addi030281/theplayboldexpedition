@@ -356,12 +356,61 @@ const status=approve?'approved':'rejected';
 
 if(!confirm(`Are you sure you want to ${status} this fan submission?`))return;
 
-const {error}=await db.from('fan_submissions')
-.update({approval_status:status})
+try{
+const fan=records.find(r=>r.id===id);
+if(!fan)throw new Error('Fan submission not found.');
+
+let publicPhotoUrl=fan.public_photo_url||null;
+
+if(approve){
+if(!fan.photograph_url)throw new Error('Original fan photograph is missing.');
+
+const {data:file,error:downloadError}=await db.storage
+.from('fan-photos')
+.download(fan.photograph_url);
+
+if(downloadError)throw downloadError;
+
+const ext=fan.photograph_url.split('.').pop().toLowerCase();
+const publicPath='fans/'+id+'-'+crypto.randomUUID()+'.'+ext;
+
+const {error:uploadError}=await db.storage
+.from('fan-wall-public')
+.upload(publicPath,file,{upsert:false});
+
+if(uploadError)throw uploadError;
+
+publicPhotoUrl=db.storage
+.from('fan-wall-public')
+.getPublicUrl(publicPath).data.publicUrl;
+}
+
+if(reject&&publicPhotoUrl){
+const publicPath=publicPhotoUrl.split('/fan-wall-public/')[1]?.split('?')[0];
+
+if(publicPath){
+const {error:removeError}=await db.storage
+.from('fan-wall-public')
+.remove([decodeURIComponent(publicPath)]);
+
+if(removeError)throw removeError;
+}
+}
+
+const {error:updateError}=await db.from('fan_submissions')
+.update({
+approval_status:status,
+public_photo_url:status==='approved'?publicPhotoUrl:null
+})
 .eq('id',id);
 
-if(error)alert(error.message);
-else await loadRecords();
+if(updateError)throw updateError;
+
+await loadRecords();
+
+}catch(err){
+alert('Could not update fan approval: '+err.message);
+}
 return;
 }
 const edit=e.target.closest('[data-edit]');
