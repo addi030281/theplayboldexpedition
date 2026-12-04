@@ -1572,7 +1572,7 @@ html, body {
     <div style="text-align:center;margin-top:22px;">
   <button
     type="button"
-    onclick="alert('Search will be activated when the approved fan database is connected.');"
+    onclick="searchFanWall();"
     style="background:#ff4935;color:white;border:0;border-radius:6px;padding:14px 35px;font-weight:900;letter-spacing:1px;cursor:pointer;">
     SEARCH FAN WALL
   </button>
@@ -2069,7 +2069,7 @@ if (fanForm) {
 }
       </script>
   <script>
-async function loadApprovedFanWall() {
+async function loadApprovedFanWall(city = '', state = '') {
   const gallery = document.getElementById('approvedFanGallery');
 
   if (!gallery) return;
@@ -2083,13 +2083,19 @@ async function loadApprovedFanWall() {
     console.error(error);
     return;
   }
+const cityTerm = city.trim().toLowerCase();
+const stateTerm = state.trim().toLowerCase();
 
-  if (!data || data.length === 0) {
+const fans = (data || []).filter(fan =>
+  fan.city.toLowerCase().includes(cityTerm) &&
+  fan.state.toLowerCase().includes(stateTerm)
+);
+  if (fans.length === 0) {
     gallery.innerHTML = '<p style="color:#ccc;">No approved fan stories yet. Check back soon!</p>';
     return;
   }
 
-  gallery.innerHTML = data.map(fan => `
+  gallery.innerHTML = fans.map(fan => `
     <div style="background:#100d0d;border:1px solid #49302d;border-radius:10px;padding:18px;margin:15px 0;text-align:left;">
       <img src="${fan.public_photo_url}" alt="Photo of ${fan.name}"
         style="width:100%;max-width:220px;height:220px;object-fit:cover;border-radius:8px;display:block;margin-bottom:14px;">
@@ -2108,6 +2114,13 @@ function escapeFanText(value) {
     '"':'&quot;',
     "'":'&#39;'
   })[char]);
+}
+
+async function searchFanWall() {
+  const city = document.getElementById('fanSearchCity').value;
+  const state = document.getElementById('fanSearchState').value;
+
+  await loadApprovedFanWall(city, state);
 }
 
 document.addEventListener('DOMContentLoaded', loadApprovedFanWall);
