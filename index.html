@@ -1467,10 +1467,12 @@ html, body {
   SHARE YOUR FAN STORY
 </button>
 
-  <a href="#fan-wall-gallery"
-     style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
-    EXPLORE THE FAN WALL
-  </a>
+  <button
+  type="button"
+  onclick="document.getElementById('fan-submission').hidden=true;document.getElementById('fan-wall-gallery').hidden=false;document.getElementById('fan-wall-gallery').scrollIntoView({behavior:'smooth',block:'start'});"
+  style="display:inline-block;background:#ff4935;color:white;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">
+  EXPLORE THE FAN WALL
+  </button>
 </div>
 
 <p class="fan-intro">#PlayBold | #DriveBold</p>
