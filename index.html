@@ -935,12 +935,13 @@ html, body {
 
     <details class="read-more" style="margin-top:15px;">
 
-      <summary style="cursor:pointer;list-style:none;color:#ff4935;font-weight:bold;letter-spacing:2px;">
-        <span class="more-text">READ MORE...</span>
-        <span class="less-text">READ LESS</span>
-      </summary>
+      <button
+  type="button"
+  onclick="const content=this.nextElementSibling;const opening=content.hidden;content.hidden=!opening;this.textContent=opening?'READ LESS':'READ MORE...';"
+  style="background:#ff4935;color:#fff;border:0;padding:12px 28px;border-radius:6px;font-weight:bold;cursor:pointer;"
+>READ MORE...</button>
 
-      <div style="margin-top:20px;">
+      <div hidden style="margin-top:20px;">
 
         <p>
           The PlayBold Expedition 2027 will take our three vehicles — Bouncer, Googly and Yorker — across India, travelling from city to city to witness every Royal Challengers Bengaluru (RCB) match throughout the IPL season 2027.
