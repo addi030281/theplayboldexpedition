@@ -1914,102 +1914,1341 @@ h2.section-hashtag.white {
   </p>
     </div>
   </section>
+ 
+<!-- =====================================================
+     THE PLAYBOLD PODCAST — COMPLETE SECTION
+     Replace the existing Podcast section with this block.
+     Brand red: #FF4935
+====================================================== -->
 
+<section id="podcast" class="pb-podcast">
 
-<section id="podcast" style="padding:0!important;margin:0!important;">
-  <h2 class="section-hashtag white" style="margin-bottom:0!important;">
-    #THE PODCAST
-  </h2>
+  <!-- PODCAST HEADING -->
+  <div class="pb-podcast-banner">
+    <h2>#THE PODCAST</h2>
+  </div>
 
-  <img src="/Podcast.jpg"
-       alt="The PlayBold Expedition Podcast"
-       style="display:block;width:100%;height:auto;margin:0;padding:0;border:0;">
+  <!-- EXISTING PODCAST IMAGE -->
+  <div class="pb-podcast-cover">
+    <img src="Podcast.jpg" alt="The PlayBold Podcast">
+  </div>
 
-  <style>
-    #podcast .pod-intro{text-align:center;padding:45px 20px 25px;background:#111;color:white}
-    #podcast .pod-intro h2{font-size:clamp(25px,4vw,42px);margin:0 0 14px}
-    #podcast .pod-intro p{color:#ccc;line-height:1.7}
-    #podcast .pod-red{color:#FF4935}
-    #podcast .pod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:25px 20px 40px;background:#111}
-    #podcast .pod-card{background:#1b1b1b;border:1px solid #383838;border-top:3px solid #FF4935;padding:24px;color:white}
-    #podcast .pod-card h3{font-size:21px;margin:0 0 8px}
-    #podcast .pod-card h4{color:#FF4935;margin:0 0 14px;font-size:13px;letter-spacing:1px}
-    #podcast .pod-card p{color:#ccc;line-height:1.7;font-size:14px}
-    #podcast .pod-more{display:none}
-    #podcast .pod-btn{background:#FF4935;color:white;border:0;padding:10px 17px;font-weight:bold;cursor:pointer;margin-top:8px}
-    #podcast .pod-close{text-align:center;background:#111;color:white;padding:30px 20px 45px}
-    #podcast .pod-close h2{font-size:clamp(22px,4vw,36px)}
-    @media(max-width:600px){#podcast .pod-grid{grid-template-columns:1fr;padding:20px 14px 30px}}
-  </style>
+  <!-- INTRODUCTION -->
+  <div class="pb-podcast-intro">
+    <div class="pb-podcast-kicker">THE PLAYBOLD PODCAST</div>
 
-  <div class="pod-intro">
     <h2>EVERY MATCH HAS A STORY.<br>
-    <span class="pod-red">EVERY FAN HAS A VOICE.</span></h2>
-    <p>Beyond the Boundary. Beyond the Stadium.<br>
-    Into the Heart of Cricket.</p>
+      EVERY FAN HAS A VOICE.</h2>
+
+    <p class="pb-podcast-tagline">
+      Beyond the Boundary. Beyond the Stadium.
+      Into the Heart of Cricket.
+    </p>
+
+    <div class="pb-intro-copy">
+      <p>
+        Welcome to The PlayBold Podcast – where cricket meets
+        conversations, and every journey has a story worth sharing.
+      </p>
+
+      <div class="pb-more-copy" id="pbMoreCopy">
+        <p>
+          From exclusive conversations with RCB players and passionate
+          fans in the stadium to pre-match excitement, post-match
+          reactions and unforgettable conversations on the road
+          between match cities, we bring you closer to the game than ever before.
+        </p>
+
+        <p>
+          We don't just cover the matches. We capture the emotions,
+          the madness, the memories and the brotherhood that make
+          being an RCBian special.
+        </p>
+
+        <p>
+          Whether it's a player's journey, a fan's undying loyalty,
+          the excitement before the first ball or the celebrations
+          after the final whistle – every episode brings a new
+          perspective, a new voice and a new story.
+        </p>
+
+        <p>
+          This is not just a podcast. This is the sound of the
+          PlayBold community.
+        </p>
+
+        <p class="pb-intro-closing">
+          One Team. Countless Stories. One Unforgettable Expedition.
+        </p>
+
+        <p>
+          Powered by cricket. Driven by passion. Connected by brotherhood.
+        </p>
+      </div>
+
+      <button class="pb-read-button" id="pbReadButton"
+        type="button" aria-expanded="false">
+        READ MORE +
+      </button>
+    </div>
+
+    <div class="pb-podcast-motto">
+      From the Dressing Room to the Stands, From the Stadium to the
+      Highways – Every Voice Has a PlayBold Story.
+    </div>
   </div>
 
-  <div class="pod-grid">
 
-    <article class="pod-card">
-      <h3>01. Beyond the Boundary</h3>
-      <h4>PLAYER EDITION</h4>
-      <p>Beyond the cricket field, every player has a story worth telling.</p>
-      <div class="pod-more"><p>Exclusive conversations with players, cricket personalities and special guests. Discover the people, experiences, challenges and unforgettable moments behind the game.</p></div>
-      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
-    </article>
+  <!-- FIVE PODCAST SERIES -->
+  <div class="pb-series-section">
 
-    <article class="pod-card">
-      <h3>02. The 12th Man</h3>
-      <h4>FAN EDITION</h4>
-      <p>The fans are not just watching the journey. They are part of it.</p>
-      <div class="pod-more"><p>Real RCB fan stories, match-day rituals, unforgettable memories, predictions, emotions and the incredible bond between a team and its supporters.</p></div>
-      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
-    </article>
+    <div class="pb-section-heading">
+      <span>FIVE SERIES. COUNTLESS STORIES.</span>
+      <h2>CHOOSE YOUR <em>PLAYBOLD</em> STORY</h2>
+      <p>
+        Five different perspectives. One community.
+        Select a leg to explore its podcast series.
+      </p>
+    </div>
 
-    <article class="pod-card">
-      <h3>03. The Pre-Match Huddle</h3>
-      <h4>PRE-MATCH EDITION</h4>
-      <p>Before the first ball, the excitement begins.</p>
-      <div class="pod-more"><p>Match previews, team discussions, cricket insights, predictions, key players to watch and conversations that build the excitement before every big game.</p></div>
-      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
-    </article>
+    <!-- LEG TABS -->
+    <div class="pb-leg-tabs" role="tablist" aria-label="Podcast series">
 
-    <article class="pod-card">
-      <h3>04. The Final Whistle</h3>
-      <h4>POST-MATCH EDITION</h4>
-      <p>When the match ends, the conversations begin.</p>
-      <div class="pod-more"><p>Post-match reactions, match analysis, celebrations, heartbreaks, turning points and honest discussions about every unforgettable cricket encounter.</p></div>
-      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
-    </article>
+      <button class="pb-leg-tab active" type="button"
+        role="tab" aria-selected="true" aria-controls="pbSeriesPanel"
+        data-leg="0">
+        <span>LEG</span> 01
+      </button>
 
-    <article class="pod-card">
-      <h3>05. The Roadside Diaries</h3>
-      <h4>EXPEDITION EDITION</h4>
-      <p>The road to cricket is a story of its own.</p>
-      <div class="pod-more"><p>Stories from The PlayBold Expedition 2027: road trips, cities, stadium experiences, fellow travellers, fan encounters and the brotherhood built along the journey.</p></div>
-      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
-    </article>
+      <button class="pb-leg-tab" type="button"
+        role="tab" aria-selected="false" aria-controls="pbSeriesPanel"
+        data-leg="1">
+        <span>LEG</span> 02
+      </button>
+
+      <button class="pb-leg-tab" type="button"
+        role="tab" aria-selected="false" aria-controls="pbSeriesPanel"
+        data-leg="2">
+        <span>LEG</span> 03
+      </button>
+
+      <button class="pb-leg-tab" type="button"
+        role="tab" aria-selected="false" aria-controls="pbSeriesPanel"
+        data-leg="3">
+        <span>LEG</span> 04
+      </button>
+
+      <button class="pb-leg-tab" type="button"
+        role="tab" aria-selected="false" aria-controls="pbSeriesPanel"
+        data-leg="4">
+        <span>LEG</span> 05
+      </button>
+
+    </div>
+
+    <!-- ONE SELECTED SERIES PANEL -->
+    <div class="pb-series-panel" id="pbSeriesPanel" role="tabpanel">
+
+      <div class="pb-series-art" id="pbSeriesArt">
+        <span class="pb-art-leg" id="pbArtLeg">LEG 01</span>
+        <div class="pb-art-mark">PB<span>•</span></div>
+        <div class="pb-art-title" id="pbArtTitle">
+          BEYOND THE<br>BOUNDARY
+        </div>
+        <div class="pb-art-edition" id="pbArtEdition">
+          PLAYER EDITION
+        </div>
+      </div>
+
+      <div class="pb-series-details">
+        <div class="pb-series-number" id="pbSeriesNumber">SERIES 01 / 05</div>
+        <h3 id="pbSeriesTitle">BEYOND THE BOUNDARY</h3>
+        <div class="pb-series-edition" id="pbSeriesEdition">
+          PLAYER EDITION
+        </div>
+
+        <p id="pbSeriesDescription">
+          Players' untold stories, careers, struggles and experiences.
+        </p>
+
+        <div class="pb-series-bottom">
+          <span id="pbSeriesTheme">THE STORIES BEHIND THE GAME</span>
+          <span class="pb-series-brand">#PLAYBOLD</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- LATEST EPISODE -->
+  <div class="pb-latest-section">
+
+    <div class="pb-section-heading">
+      <span>THE LATEST FROM OUR PODCAST</span>
+      <h2>THE LATEST <em>EPISODE</em></h2>
+      <p>
+        The newest conversations, stories and voices from the PlayBold community.
+      </p>
+    </div>
+
+    <div class="pb-latest-card" id="pbLatestEpisode">
+      <div class="pb-latest-visual">
+        <div class="pb-play-symbol">▶</div>
+        <span>THE PLAYBOLD PODCAST</span>
+      </div>
+
+      <div class="pb-latest-info">
+        <span class="pb-content-label">LATEST EPISODE</span>
+        <h3>THE NEXT PLAYBOLD STORY IS COMING</h3>
+        <p>
+          Our latest episode will appear here. Stay tuned for conversations
+          with players, fans and the people who make this expedition special.
+        </p>
+        <div class="pb-media-links">
+          <a href="#" class="pb-media-link pb-video-link" hidden>
+            WATCH EPISODE ↗
+          </a>
+          <a href="#" class="pb-media-link pb-audio-link" hidden>
+            LISTEN TO EPISODE ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EPISODE LIST: ADD NEW EPISODES HERE -->
+    <div class="pb-episode-list" id="pbEpisodeList"></div>
 
   </div>
 
-  <div class="pod-close">
-    <h2>ONE TEAM. COUNTLESS STORIES.<br>
-    <span class="pod-red">ONE UNFORGETTABLE EXPEDITION.</span></h2>
-    <p>Powered by cricket. Driven by passion. Connected by brotherhood.</p>
-    <strong class="pod-red">#PlayBold &nbsp; #DriveBold</strong>
+
+  <!-- MEET THE GUEST -->
+  <div class="pb-guest-section">
+
+    <div class="pb-guest-content">
+      <span class="pb-content-label">BEHIND EVERY STORY IS A VOICE</span>
+      <h2>MEET THE <em>GUEST</em></h2>
+      <p>
+        From players and cricket personalities to passionate RCB supporters
+        and fellow travellers, every guest brings a story worth hearing.
+      </p>
+      <p>
+        Get to know the people behind our episodes and discover the
+        experiences, memories and emotions they bring to The PlayBold Podcast.
+      </p>
+    </div>
+
+    <div class="pb-guest-placeholder">
+      <div class="pb-guest-icon">🎙</div>
+      <span>OUR GUESTS</span>
+      <strong>EVERY VOICE<br>HAS A STORY.</strong>
+      <small>GUEST PROFILES WILL APPEAR HERE</small>
+    </div>
+
   </div>
 
-  <script>
-    function podToggle(btn){
-      const more=btn.previousElementSibling;
-      const open=more.style.display==="block";
-      more.style.display=open?"none":"block";
-      btn.textContent=open?"READ MORE +":"READ LESS −";
-    }
-  </script>
+
+  <!-- FAN QUESTIONS -->
+  <div class="pb-participate-section">
+
+    <div class="pb-section-heading">
+      <span>YOUR VOICE. YOUR QUESTIONS.</span>
+      <h2>ASK THE <em>PLAYBOLD COMMUNITY</em></h2>
+      <p>
+        Have a question you'd love us to ask a player, a guest or another
+        RCB fan? Send it to us. Your question could become part of an episode.
+      </p>
+    </div>
+
+    <form class="pb-form" id="pbQuestionForm">
+
+      <div class="pb-form-grid">
+        <label>
+          YOUR NAME
+          <input type="text" name="name" placeholder="Enter your name" required>
+        </label>
+
+        <label>
+          YOUR CITY
+          <input type="text" name="city" placeholder="Where are you from?">
+        </label>
+      </div>
+
+      <label>
+        YOUR QUESTION IS FOR
+        <select name="questionFor" required>
+          <option value="">Select a category</option>
+          <option>RCB Player</option>
+          <option>Cricket Personality</option>
+          <option>RCB Fans</option>
+          <option>The PlayBold Expedition Team</option>
+          <option>General Podcast Question</option>
+        </select>
+      </label>
+
+      <label>
+        YOUR QUESTION
+        <textarea name="question" rows="4"
+          placeholder="Write your question here..." required></textarea>
+      </label>
+
+      <button class="pb-submit-button" type="submit">
+        SUBMIT YOUR QUESTION ↗
+      </button>
+
+      <p class="pb-form-note" id="pbQuestionMessage" aria-live="polite">
+        Your questions matter. Be part of the conversation.
+      </p>
+
+    </form>
+  </div>
+
+
+  <!-- BECOME A PODCAST GUEST -->
+  <div class="pb-join-section">
+
+    <div class="pb-join-intro">
+      <span class="pb-content-label">DON'T JUST LISTEN. BE PART OF IT.</span>
+      <h2>WANT TO JOIN <em>THE PODCAST?</em></h2>
+      <p>
+        Do you have an unforgettable RCB story? Have you travelled miles
+        to support your team? Have you met a player, experienced a
+        memorable match or lived a PlayBold moment worth sharing?
+      </p>
+      <p>
+        We want to hear from you. Become a guest on The PlayBold Podcast
+        and share your story with the PlayBold community.
+      </p>
+      <div class="pb-join-highlight">
+        YOUR STORY. YOUR VOICE. YOUR MOMENT.
+      </div>
+    </div>
+
+    <form class="pb-form pb-guest-form" id="pbGuestForm">
+
+      <h3>BE OUR GUEST</h3>
+      <p class="pb-form-subtitle">
+        Tell us a little about yourself and why you'd like to join us.
+      </p>
+
+      <label>
+        FULL NAME
+        <input type="text" name="name" placeholder="Your full name" required>
+      </label>
+
+      <div class="pb-form-grid">
+        <label>
+          EMAIL ADDRESS
+          <input type="email" name="email" placeholder="Your email" required>
+        </label>
+
+        <label>
+          CITY
+          <input type="text" name="city" placeholder="Your city" required>
+        </label>
+      </div>
+
+      <label>
+        WHAT WOULD YOU LIKE TO TALK ABOUT?
+        <select name="series" required>
+          <option value="">Choose a podcast series</option>
+          <option>Beyond the Boundary – Player Edition</option>
+          <option>The 12th Man – Fan Edition</option>
+          <option>The Pre-Match Huddle</option>
+          <option>The Final Whistle – Post-Match Edition</option>
+          <option>The Roadside Diaries – Expedition Edition</option>
+        </select>
+      </label>
+
+      <label>
+        TELL US YOUR STORY
+        <textarea name="story" rows="5"
+          placeholder="Why should you be our next podcast guest?"
+          required></textarea>
+      </label>
+
+      <button class="pb-submit-button" type="submit">
+        APPLY TO BE A GUEST ↗
+      </button>
+
+      <p class="pb-form-note" id="pbGuestMessage" aria-live="polite">
+        We would love to hear your story.
+      </p>
+
+    </form>
+  </div>
+
+
+  <!-- PODCAST CLOSING -->
+  <div class="pb-podcast-footer">
+    <div class="pb-footer-line"></div>
+    <h2>ONE TEAM. COUNTLESS STORIES.</h2>
+    <h3>ONE UNFORGETTABLE EXPEDITION.</h3>
+    <p>POWERED BY CRICKET. DRIVEN BY PASSION. CONNECTED BY BROTHERHOOD.</p>
+    <div class="pb-footer-hashtags">#PLAYBOLD &nbsp; #DRIVEBOLD</div>
+  </div>
+
 </section>
 
+
+<style>
+/* =====================================================
+   PLAYBOLD PODCAST — SCOPED STYLES
+====================================================== */
+
+.pb-podcast {
+  --pb-red: #FF4935;
+  --pb-black: #080808;
+  --pb-white: #ffffff;
+  --pb-grey: #b9b9b9;
+  background: var(--pb-black);
+  color: var(--pb-white);
+  width: 100%;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.pb-podcast * {
+  box-sizing: border-box;
+}
+
+.pb-podcast-banner {
+  background: var(--pb-red);
+  width: 100%;
+  padding: 15px 4%;
+  text-align: left;
+}
+
+.pb-podcast-banner h2 {
+  margin: 0;
+  color: #000;
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.pb-podcast-cover {
+  width: 100%;
+  line-height: 0;
+}
+
+.pb-podcast-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.pb-podcast-intro {
+  max-width: 1050px;
+  margin: auto;
+  padding: 75px 25px 65px;
+  text-align: center;
+}
+
+.pb-podcast-kicker,
+.pb-content-label {
+  color: var(--pb-red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-podcast-intro h2 {
+  font-size: clamp(27px, 4vw, 48px);
+  line-height: 1.15;
+  font-weight: 950;
+  margin: 18px 0;
+}
+
+.pb-podcast-tagline {
+  color: var(--pb-red);
+  font-size: clamp(15px, 2vw, 19px);
+  font-weight: 800;
+  margin: 0 0 30px;
+}
+
+.pb-intro-copy {
+  max-width: 850px;
+  margin: auto;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.pb-intro-copy p {
+  margin: 0 0 17px;
+}
+
+.pb-more-copy {
+  display: none;
+}
+
+.pb-more-copy.expanded {
+  display: block;
+}
+
+.pb-intro-closing {
+  color: var(--pb-red);
+  font-weight: 900;
+}
+
+.pb-read-button {
+  background: transparent;
+  border: 1px solid var(--pb-red);
+  color: var(--pb-red);
+  padding: 11px 25px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.pb-read-button:hover {
+  background: var(--pb-red);
+  color: #000;
+}
+
+.pb-podcast-motto {
+  border-top: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+  margin-top: 45px;
+  padding: 22px 10px;
+  color: #fff;
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 800;
+}
+
+
+/* SECTION HEADINGS */
+
+.pb-section-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 35px;
+  padding: 0 20px;
+}
+
+.pb-section-heading > span {
+  color: var(--pb-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-section-heading h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 950;
+  margin: 12px 0;
+}
+
+.pb-section-heading h2 em,
+.pb-guest-content h2 em,
+.pb-join-intro h2 em {
+  color: var(--pb-red);
+  font-style: normal;
+}
+
+.pb-section-heading p {
+  color: var(--pb-grey);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* SERIES TABS */
+
+.pb-series-section {
+  padding: 65px 20px 75px;
+  background: #101010;
+}
+
+.pb-leg-tabs {
+  max-width: 900px;
+  margin: 0 auto 25px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.pb-leg-tab {
+  background: #1d1d1d;
+  border: 1px solid #393939;
+  color: #fff;
+  padding: 17px 8px;
+  font-size: 19px;
+  font-weight: 950;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.pb-leg-tab span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.pb-leg-tab:hover,
+.pb-leg-tab.active {
+  background: var(--pb-red);
+  border-color: var(--pb-red);
+  color: #000;
+}
+
+.pb-leg-tab.active span,
+.pb-leg-tab:hover span {
+  color: #000;
+}
+
+
+/* SELECTED SERIES PANEL */
+
+.pb-series-panel {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: #080808;
+  border: 1px solid #333;
+  min-height: 300px;
+}
+
+.pb-series-art {
+  min-height: 300px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 80% 15%, #6c2018 0, transparent 42%),
+    linear-gradient(145deg, #292929, #080808 70%);
+  border-right: 4px solid var(--pb-red);
+}
+
+.pb-art-leg {
+  color: var(--pb-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-art-mark {
+  font-size: 46px;
+  font-weight: 1000;
+  letter-spacing: -4px;
+}
+
+.pb-art-mark span {
+  color: var(--pb-red);
+}
+
+.pb-art-title {
+  font-size: clamp(26px, 3vw, 39px);
+  line-height: 1;
+  font-weight: 1000;
+}
+
+.pb-art-edition {
+  color: var(--pb-red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-series-details {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pb-series-number {
+  color: var(--pb-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-series-details h3 {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.1;
+  font-weight: 950;
+  margin: 13px 0 8px;
+}
+
+.pb-series-edition {
+  color: var(--pb-red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.pb-series-details > p {
+  color: #c6c6c6;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.pb-series-bottom {
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.pb-series-bottom span:first-child {
+  color: #aaa;
+}
+
+.pb-series-brand {
+  color: var(--pb-red);
+}
+
+
+/* LATEST EPISODE */
+
+.pb-latest-section {
+  padding: 75px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.pb-latest-card {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  background: #151515;
+  border: 1px solid #333;
+}
+
+.pb-latest-visual {
+  min-height: 250px;
+  background:
+    radial-gradient(circle at center, #6b2119, transparent 65%),
+    linear-gradient(135deg, #292929, #090909);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-play-symbol {
+  width: 65px;
+  height: 65px;
+  border: 2px solid var(--pb-red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pb-red);
+  font-size: 23px;
+  padding-left: 4px;
+}
+
+.pb-latest-info {
+  padding: 30px;
+  align-self: center;
+}
+
+.pb-latest-info h3 {
+  font-size: 25px;
+  font-weight: 950;
+  margin: 12px 0;
+}
+
+.pb-latest-info p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.pb-media-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pb-media-link {
+  display: inline-block;
+  padding: 12px 17px;
+  background: var(--pb-red);
+  color: #000;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.pb-episode-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.pb-episode-item {
+  padding: 18px;
+  border: 1px solid #333;
+  background: #111;
+}
+
+.pb-episode-item strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.pb-episode-item span {
+  color: var(--pb-red);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+
+/* GUEST SECTION */
+
+.pb-guest-section {
+  background: #151515;
+  padding: 70px max(25px, calc((100% - 1050px) / 2));
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.pb-guest-content h2,
+.pb-join-intro h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 950;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.pb-guest-content p,
+.pb-join-intro p {
+  color: #c2c2c2;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.pb-guest-placeholder {
+  min-height: 280px;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 80% 15%, #76261d, transparent 45%),
+    linear-gradient(145deg, #292929, #080808);
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.pb-guest-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.pb-guest-placeholder span {
+  color: var(--pb-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pb-guest-placeholder strong {
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.pb-guest-placeholder small {
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+
+/* FORMS */
+
+.pb-participate-section {
+  padding: 75px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.pb-form {
+  background: #151515;
+  border: 1px solid #363636;
+  padding: 30px;
+  margin: 0 auto;
+}
+
+.pb-form label {
+  display: block;
+  color: #ddd;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 19px;
+}
+
+.pb-form input,
+.pb-form select,
+.pb-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 13px;
+  border: 1px solid #444;
+  background: #090909;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 0;
+}
+
+.pb-form input:focus,
+.pb-form select:focus,
+.pb-form textarea:focus {
+  outline: 1px solid var(--pb-red);
+  border-color: var(--pb-red);
+}
+
+.pb-form textarea {
+  resize: vertical;
+}
+
+.pb-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.pb-submit-button {
+  background: var(--pb-red);
+  border: 1px solid var(--pb-red);
+  color: #000;
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.pb-submit-button:hover {
+  background: transparent;
+  color: var(--pb-red);
+}
+
+.pb-form-note {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+}
+
+.pb-form-subtitle {
+  color: #aaa;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+.pb-join-section {
+  padding: 75px 20px;
+  background: #101010;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.pb-join-intro {
+  max-width: 500px;
+  justify-self: end;
+}
+
+.pb-join-highlight {
+  color: var(--pb-red);
+  border-left: 3px solid var(--pb-red);
+  padding: 13px 15px;
+  margin-top: 25px;
+  font-weight: 950;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.pb-guest-form {
+  width: 100%;
+  max-width: 520px;
+}
+
+.pb-guest-form h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 950;
+}
+
+
+/* CLOSING */
+
+.pb-podcast-footer {
+  padding: 65px 20px;
+  text-align: center;
+  background: #080808;
+}
+
+.pb-footer-line {
+  width: 65px;
+  height: 4px;
+  background: var(--pb-red);
+  margin: 0 auto 25px;
+}
+
+.pb-podcast-footer h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  font-weight: 950;
+  margin: 0 0 8px;
+}
+
+.pb-podcast-footer h3 {
+  color: var(--pb-red);
+  font-size: clamp(19px, 3vw, 30px);
+  font-weight: 950;
+  margin: 0 0 20px;
+}
+
+.pb-podcast-footer p {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+}
+
+.pb-footer-hashtags {
+  color: var(--pb-red);
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+  .pb-podcast-intro {
+    padding: 50px 20px;
+  }
+
+  .pb-series-section,
+  .pb-latest-section,
+  .pb-participate-section {
+    padding: 50px 15px;
+  }
+
+  .pb-leg-tabs {
+    gap: 4px;
+  }
+
+  .pb-leg-tab {
+    padding: 13px 3px;
+    font-size: 16px;
+  }
+
+  .pb-leg-tab span {
+    font-size: 8px;
+  }
+
+  .pb-series-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-series-art {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 4px solid var(--pb-red);
+  }
+
+  .pb-series-details {
+    padding: 25px;
+  }
+
+  .pb-latest-card {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-latest-visual {
+    min-height: 190px;
+  }
+
+  .pb-guest-section,
+  .pb-join-section {
+    grid-template-columns: 1fr;
+    padding: 50px 20px;
+  }
+
+  .pb-join-intro {
+    justify-self: stretch;
+  }
+
+  .pb-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .pb-episode-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-form {
+    padding: 22px 17px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pb-leg-tab {
+    font-size: 14px;
+  }
+
+  .pb-leg-tab span {
+    letter-spacing: 1px;
+  }
+}
+</style>
+
+
+<script>
+/* =====================================================
+   PLAYBOLD PODCAST — INTERACTIONS AND CONTENT
+====================================================== */
+
+(function () {
+  const root = document.getElementById("podcast");
+  if (!root || root.dataset.pbInitialized === "true") return;
+  root.dataset.pbInitialized = "true";
+
+  /* READ MORE / READ LESS */
+
+  const readButton = root.querySelector("#pbReadButton");
+  const moreCopy = root.querySelector("#pbMoreCopy");
+
+  readButton.addEventListener("click", function () {
+    const expanded = moreCopy.classList.toggle("expanded");
+    readButton.textContent = expanded ? "READ LESS −" : "READ MORE +";
+    readButton.setAttribute("aria-expanded", String(expanded));
+  });
+
+
+  /* FIVE PODCAST SERIES */
+
+  const series = [
+    {
+      leg: "LEG 01",
+      number: "SERIES 01 / 05",
+      title: "BEYOND THE BOUNDARY",
+      artTitle: "BEYOND THE<br>BOUNDARY",
+      edition: "PLAYER EDITION",
+      description:
+        "Players' untold stories, careers, struggles and experiences. Go beyond the boundary and discover the people, journeys and moments behind the players.",
+      theme: "THE STORIES BEHIND THE GAME"
+    },
+    {
+      leg: "LEG 02",
+      number: "SERIES 02 / 05",
+      title: "THE 12TH MAN",
+      artTitle: "THE<br>12TH MAN",
+      edition: "FAN EDITION",
+      description:
+        "RCB fans, their loyalty, emotions and unforgettable memories. The stories of the people whose passion and support make them the heartbeat of the team.",
+      theme: "THE HEARTBEAT OF THE FANS"
+    },
+    {
+      leg: "LEG 03",
+      number: "SERIES 03 / 05",
+      title: "THE PRE-MATCH HUDDLE",
+      artTitle: "THE PRE-MATCH<br>HUDDLE",
+      edition: "PRE-MATCH EDITION",
+      description:
+        "Match previews, predictions, team combinations and analysis. Get into the conversations, expectations and excitement before the first ball.",
+      theme: "BEFORE THE FIRST BALL"
+    },
+    {
+      leg: "LEG 04",
+      number: "SERIES 04 / 05",
+      title: "THE FINAL WHISTLE",
+      artTitle: "THE FINAL<br>WHISTLE",
+      edition: "POST-MATCH EDITION",
+      description:
+        "Match reactions, turning points, celebrations and discussions. Relive the big moments and hear the conversations that follow the final whistle.",
+      theme: "AFTER THE FINAL WHISTLE"
+    },
+    {
+      leg: "LEG 05",
+      number: "SERIES 05 / 05",
+      title: "THE ROADSIDE DIARIES",
+      artTitle: "THE ROADSIDE<br>DIARIES",
+      edition: "EXPEDITION EDITION",
+      description:
+        "Road trips, cities, people, roadside experiences and the journey. Stories from the highways and the unforgettable experiences of The PlayBold Expedition.",
+      theme: "STORIES FROM THE ROAD"
+    }
+  ];
+
+  const tabs = [...root.querySelectorAll(".pb-leg-tab")];
+
+  function showSeries(index) {
+    const item = series[index];
+    if (!item) return;
+
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+
+    root.querySelector("#pbArtLeg").textContent = item.leg;
+    root.querySelector("#pbArtTitle").innerHTML = item.artTitle;
+    root.querySelector("#pbArtEdition").textContent = item.edition;
+
+    root.querySelector("#pbSeriesNumber").textContent = item.number;
+    root.querySelector("#pbSeriesTitle").textContent = item.title;
+    root.querySelector("#pbSeriesEdition").textContent = item.edition;
+    root.querySelector("#pbSeriesDescription").textContent = item.description;
+    root.querySelector("#pbSeriesTheme").textContent = item.theme;
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showSeries(index));
+
+    tab.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const next = (index + direction + tabs.length) % tabs.length;
+        tabs[next].focus();
+        showSeries(next);
+      }
+    });
+  });
+
+  showSeries(0);
+
+
+  /* EPISODE DATA
+     Add published episodes here.
+     Dates must use YYYY-MM-DD.
+     The newest dated episode is featured automatically.
+  */
+
+  const episodes = [
+    /*
+    {
+      title: "Episode title",
+      series: "Beyond the Boundary",
+      date: "2027-01-15",
+      description: "Episode description",
+      guest: "Guest name",
+      youtube: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
+      audio: "https://YOUR_AUDIO_FILE_URL"
+    }
+    */
+  ];
+
+  const latestArea = root.querySelector("#pbLatestEpisode");
+  const episodeList = root.querySelector("#pbEpisodeList");
+
+  function safeLink(link, label, className) {
+    if (!link) return "";
+    return `<a class="${className}" href="${link}" target="_blank"
+      rel="noopener noreferrer">${label} ↗</a>`;
+  }
+
+  if (episodes.length) {
+    const sorted = [...episodes].sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
+    );
+
+    const latest = sorted[0];
+
+    latestArea.querySelector(".pb-content-label").textContent =
+      "LATEST EPISODE · " + latest.series;
+
+    latestArea.querySelector("h3").textContent = latest.title;
+    latestArea.querySelector(".pb-latest-info p").textContent =
+      latest.description || "";
+
+    latestArea.querySelector(".pb-media-links").innerHTML =
+      safeLink(latest.youtube, "WATCH EPISODE", "pb-media-link") +
+      safeLink(latest.audio, "LISTEN TO EPISODE", "pb-media-link");
+
+    episodeList.innerHTML = sorted.slice(1).map(ep => `
+      <article class="pb-episode-item">
+        <span>${ep.series || "THE PLAYBOLD PODCAST"} · ${ep.date || ""}</span>
+        <strong>${ep.title}</strong>
+        <p>${ep.description || ""}</p>
+        ${safeLink(ep.youtube, "WATCH", "pb-media-link")}
+        ${safeLink(ep.audio, "LISTEN", "pb-media-link")}
+      </article>
+    `).join("");
+  }
+
+
+  /* FORM FRONT-END VALIDATION
+     Submission destination has not yet been connected.
+     These forms do not pretend to send or store responses.
+  */
+
+  function prepareForm(formId, messageId, message) {
+    const form = root.querySelector("#" + formId);
+    const output = root.querySelector("#" + messageId);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      output.textContent =
+        "Your details are filled in correctly. The submission system " +
+        "has not been connected yet, so your response has not been sent.";
+
+      output.style.color = "#FF4935";
+    });
+  }
+
+  prepareForm(
+    "pbQuestionForm",
+    "pbQuestionMessage",
+    "Your question is ready."
+  );
+
+  prepareForm(
+    "pbGuestForm",
+    "pbGuestMessage",
+    "Your guest application is ready."
+  );
+
+})();
+</script>
+
+
+  
 <section class="contact" id="contact">
   <h2 class="section-hashtag white">#CONTACT</h2>
 <div class="gold">THE JOURNEY STARTS HERE</div>
