@@ -702,6 +702,70 @@ html, body {
   opacity: 1 !important;
   margin-bottom: 0 !important;
   }
+  
+/* PLAYBOLD RED LEATHER CRICKET BALL - BACK TO TOP */
+
+#backToTopBall {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255,255,255,0.3), transparent 24%),
+    radial-gradient(circle at 65% 75%, #b51f16, transparent 55%),
+    #FF4935;
+  box-shadow:
+    0 5px 14px rgba(0,0,0,0.55),
+    inset -5px -6px 10px rgba(0,0,0,0.3),
+    inset 3px 3px 8px rgba(255,255,255,0.2);
+  z-index: 9999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.7);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+#backToTopBall.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+#backToTopBall .cricket-ball-seam {
+  width: 29px;
+  height: 43px;
+  border-left: 2px dashed #ffffff;
+  border-right: 2px dashed #ffffff;
+  border-radius: 50%;
+  transform: rotate(38deg);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4));
+}
+
+#backToTopBall:hover {
+  transform: scale(1.12) rotate(12deg);
+  box-shadow:
+    0 0 16px rgba(255,73,53,0.65),
+    0 5px 14px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 600px) {
+  #backToTopBall {
+    width: 52px;
+    height: 52px;
+    right: 16px;
+    bottom: 20px;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -2528,6 +2592,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+  
   </script>
+
+  <!-- PLAYBOLD BACK TO TOP CRICKET BALL -->
+  <button id="backToTopBall" type="button" aria-label="Back to top" title="Back to Home">
+    <span class="cricket-ball-seam"></span>
+  </button>
+
+<script>
+// PLAYBOLD BACK TO TOP CRICKET BALL
+
+const backToTopBall = document.getElementById("backToTopBall");
+
+window.addEventListener("scroll", function () {
+  if (window.scrollY > 300) {
+    backToTopBall.classList.add("visible");
+  } else {
+    backToTopBall.classList.remove("visible");
+  }
+}, { passive: true });
+
+backToTopBall.addEventListener("click", function () {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+
 </body>
 </html>
