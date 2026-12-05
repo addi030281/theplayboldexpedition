@@ -1915,10 +1915,9 @@ h2.section-hashtag.white {
     </div>
   </section>
 
-<section id="podcast" style="padding:0 !important; margin:0 !important;">
 
-  <h2 class="section-hashtag white"
-      style="margin-bottom:0 !important;">
+<section id="podcast" style="padding:0!important;margin:0!important;">
+  <h2 class="section-hashtag white" style="margin-bottom:0!important;">
     #THE PODCAST
   </h2>
 
@@ -1926,7 +1925,91 @@ h2.section-hashtag.white {
        alt="The PlayBold Expedition Podcast"
        style="display:block;width:100%;height:auto;margin:0;padding:0;border:0;">
 
+  <style>
+    #podcast .pod-intro{text-align:center;padding:45px 20px 25px;background:#111;color:white}
+    #podcast .pod-intro h2{font-size:clamp(25px,4vw,42px);margin:0 0 14px}
+    #podcast .pod-intro p{color:#ccc;line-height:1.7}
+    #podcast .pod-red{color:#FF4935}
+    #podcast .pod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:25px 20px 40px;background:#111}
+    #podcast .pod-card{background:#1b1b1b;border:1px solid #383838;border-top:3px solid #FF4935;padding:24px;color:white}
+    #podcast .pod-card h3{font-size:21px;margin:0 0 8px}
+    #podcast .pod-card h4{color:#FF4935;margin:0 0 14px;font-size:13px;letter-spacing:1px}
+    #podcast .pod-card p{color:#ccc;line-height:1.7;font-size:14px}
+    #podcast .pod-more{display:none}
+    #podcast .pod-btn{background:#FF4935;color:white;border:0;padding:10px 17px;font-weight:bold;cursor:pointer;margin-top:8px}
+    #podcast .pod-close{text-align:center;background:#111;color:white;padding:30px 20px 45px}
+    #podcast .pod-close h2{font-size:clamp(22px,4vw,36px)}
+    @media(max-width:600px){#podcast .pod-grid{grid-template-columns:1fr;padding:20px 14px 30px}}
+  </style>
+
+  <div class="pod-intro">
+    <h2>EVERY MATCH HAS A STORY.<br>
+    <span class="pod-red">EVERY FAN HAS A VOICE.</span></h2>
+    <p>Beyond the Boundary. Beyond the Stadium.<br>
+    Into the Heart of Cricket.</p>
+  </div>
+
+  <div class="pod-grid">
+
+    <article class="pod-card">
+      <h3>01. Beyond the Boundary</h3>
+      <h4>PLAYER EDITION</h4>
+      <p>Beyond the cricket field, every player has a story worth telling.</p>
+      <div class="pod-more"><p>Exclusive conversations with players, cricket personalities and special guests. Discover the people, experiences, challenges and unforgettable moments behind the game.</p></div>
+      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
+    </article>
+
+    <article class="pod-card">
+      <h3>02. The 12th Man</h3>
+      <h4>FAN EDITION</h4>
+      <p>The fans are not just watching the journey. They are part of it.</p>
+      <div class="pod-more"><p>Real RCB fan stories, match-day rituals, unforgettable memories, predictions, emotions and the incredible bond between a team and its supporters.</p></div>
+      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
+    </article>
+
+    <article class="pod-card">
+      <h3>03. The Pre-Match Huddle</h3>
+      <h4>PRE-MATCH EDITION</h4>
+      <p>Before the first ball, the excitement begins.</p>
+      <div class="pod-more"><p>Match previews, team discussions, cricket insights, predictions, key players to watch and conversations that build the excitement before every big game.</p></div>
+      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
+    </article>
+
+    <article class="pod-card">
+      <h3>04. The Final Whistle</h3>
+      <h4>POST-MATCH EDITION</h4>
+      <p>When the match ends, the conversations begin.</p>
+      <div class="pod-more"><p>Post-match reactions, match analysis, celebrations, heartbreaks, turning points and honest discussions about every unforgettable cricket encounter.</p></div>
+      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
+    </article>
+
+    <article class="pod-card">
+      <h3>05. The Roadside Diaries</h3>
+      <h4>EXPEDITION EDITION</h4>
+      <p>The road to cricket is a story of its own.</p>
+      <div class="pod-more"><p>Stories from The PlayBold Expedition 2027: road trips, cities, stadium experiences, fellow travellers, fan encounters and the brotherhood built along the journey.</p></div>
+      <button class="pod-btn" type="button" onclick="podToggle(this)">READ MORE +</button>
+    </article>
+
+  </div>
+
+  <div class="pod-close">
+    <h2>ONE TEAM. COUNTLESS STORIES.<br>
+    <span class="pod-red">ONE UNFORGETTABLE EXPEDITION.</span></h2>
+    <p>Powered by cricket. Driven by passion. Connected by brotherhood.</p>
+    <strong class="pod-red">#PlayBold &nbsp; #DriveBold</strong>
+  </div>
+
+  <script>
+    function podToggle(btn){
+      const more=btn.previousElementSibling;
+      const open=more.style.display==="block";
+      more.style.display=open?"none":"block";
+      btn.textContent=open?"READ MORE +":"READ LESS −";
+    }
+  </script>
 </section>
+
 <section class="contact" id="contact">
   <h2 class="section-hashtag white">#CONTACT</h2>
 <div class="gold">THE JOURNEY STARTS HERE</div>
