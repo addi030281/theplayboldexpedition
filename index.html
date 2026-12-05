@@ -1575,10 +1575,51 @@ html, body {
   <input type="search" id="fanSearchCity" placeholder="Enter city name"
     style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
 
-  <label style="display:block;color:#ff4935;font-weight:bold;margin:20px 0 7px;">SEARCH BY STATE</label>
-  <input type="search" id="fanSearchState" placeholder="Enter state name"
-    style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
-    <div style="text-align:center;margin-top:22px;">
+  
+<label style="display:block;color:#ff4935;font-weight:bold;margin:20px 0 7px;">SELECT STATE</label>
+
+<select id="fanSearchState"
+  style="width:100%;box-sizing:border-box;background:#100d0d;color:white;border:1px solid #49302d;border-radius:6px;padding:14px;font-size:15px;">
+
+  <option value="">All States &amp; Union Territories</option>
+  <option>Andhra Pradesh</option>
+  <option>Arunachal Pradesh</option>
+  <option>Assam</option>
+  <option>Bihar</option>
+  <option>Chhattisgarh</option>
+  <option>Goa</option>
+  <option>Gujarat</option>
+  <option>Haryana</option>
+  <option>Himachal Pradesh</option>
+  <option>Jharkhand</option>
+  <option>Karnataka</option>
+  <option>Kerala</option>
+  <option>Madhya Pradesh</option>
+  <option>Maharashtra</option>
+  <option>Manipur</option>
+  <option>Meghalaya</option>
+  <option>Mizoram</option>
+  <option>Nagaland</option>
+  <option>Odisha</option>
+  <option>Punjab</option>
+  <option>Rajasthan</option>
+  <option>Sikkim</option>
+  <option>Tamil Nadu</option>
+  <option>Telangana</option>
+  <option>Tripura</option>
+  <option>Uttar Pradesh</option>
+  <option>Uttarakhand</option>
+  <option>West Bengal</option>
+  <option>Andaman and Nicobar Islands</option>
+  <option>Chandigarh</option>
+  <option>Dadra and Nagar Haveli and Daman and Diu</option>
+  <option>Delhi</option>
+  <option>Jammu and Kashmir</option>
+  <option>Ladakh</option>
+  <option>Lakshadweep</option>
+  <option>Puducherry</option>
+</select>
+
   <button
     type="button"
     onclick="searchFanWall();"
@@ -2107,42 +2148,304 @@ if (fanForm) {
 }
       </script>
   <script>
+
+let filteredApprovedFans = [];
+let currentFanPage = 1;
+
 async function loadApprovedFanWall(city = '', state = '') {
   const gallery = document.getElementById('approvedFanGallery');
-
   if (!gallery) return;
 
   gallery.innerHTML = '<p style="color:#ccc;">Loading approved fans...</p>';
 
-  const { data, error } = await fanDB.rpc('get_approved_fan_wall');
+  const { data, error } = await fanDB.rpc('get_approved_fan_wall_with_age');
 
   if (error) {
     gallery.innerHTML = '<p style="color:#ff4935;">Unable to load the Fan Wall. Please try again later.</p>';
     console.error(error);
     return;
   }
-const cityTerm = city.trim().toLowerCase();
-const stateTerm = state.trim().toLowerCase();
 
-const fans = (data || []).filter(fan =>
-  fan.city.toLowerCase().includes(cityTerm) &&
-  fan.state.toLowerCase().includes(stateTerm)
-);
-  if (fans.length === 0) {
-    gallery.innerHTML = '<p style="color:#ccc;">No approved fan stories yet. Check back soon!</p>';
+  const cityTerm = city.trim().toLowerCase();
+  const stateTerm = state.trim().toLowerCase();
+
+  filteredApprovedFans = (data || []).filter(fan =>
+    String(fan.city || '').toLowerCase().includes(cityTerm) &&
+    String(fan.state || '').toLowerCase().includes(stateTerm)
+  );
+
+  currentFanPage = 1;
+  renderFanWallPage();
+}
+
+function renderFanWallPage() {
+  const gallery = document.getElementById('approvedFanGallery');
+  if (!gallery) return;
+
+  const mobile = window.matchMedia('(max-width: 600px)').matches;
+  const pageSize = mobile ? 12 : 15;
+  const totalPages = Math.ceil(filteredApprovedFans.length / pageSize);
+
+  if (!filteredApprovedFans.length) {
+    gallery.innerHTML = `
+      <p style="color:#ccc;padding:25px 10px;">
+        No approved fan stories found. Try another city or state.
+      </p>`;
     return;
   }
 
-  gallery.innerHTML = fans.map(fan => `
-    <div style="background:#100d0d;border:1px solid #49302d;border-radius:10px;padding:18px;margin:15px 0;text-align:left;">
-      <img src="${fan.public_photo_url}" alt="Photo of ${fan.name}"
-        style="width:100%;max-width:220px;height:220px;object-fit:cover;border-radius:8px;display:block;margin-bottom:14px;">
-      <h3 style="color:#ff4935;margin:8px 0;">${escapeFanText(fan.name)}</h3>
-      <p style="color:#aaa;">${escapeFanText(fan.city)}, ${escapeFanText(fan.state)}</p>
-      <p style="color:white;white-space:pre-wrap;">${escapeFanText(fan.fan_story || '')}</p>
+  const start = (currentFanPage - 1) * pageSize;
+  const pageFans = filteredApprovedFans.slice(start, start + pageSize);
+
+  gallery.innerHTML = `
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      text-align:left;
+    " class="playbold-fan-grid">
+
+      ${pageFans.map((fan, index) => `
+        <button type="button"
+          onclick="openFanProfile(${start + index})"
+          style="
+            background:#100d0d;
+            border:1px solid #49302d;
+            border-radius:9px;
+            padding:8px;
+            cursor:pointer;
+            text-align:center;
+            min-width:0;
+          "
+          aria-label="View ${escapeFanText(fan.name)}'s fan profile">
+
+          <img
+            src="${escapeFanText(fan.public_photo_url)}"
+            alt="Photo of ${escapeFanText(fan.name)}"
+            loading="lazy"
+            style="
+              display:block;
+              width:100%;
+              aspect-ratio:1/1;
+              object-fit:cover;
+              border-radius:6px;
+            ">
+
+          <div style="
+            color:white;
+            font-weight:900;
+            font-size:14px;
+            margin-top:10px;
+            overflow-wrap:anywhere;
+          ">${escapeFanText(fan.name)}</div>
+
+          <div style="
+            color:#aaa;
+            font-size:12px;
+            margin-top:5px;
+          ">${escapeFanText(fan.city)}</div>
+
+          <div style="
+            color:#ff4935;
+            font-size:11px;
+            font-weight:bold;
+            margin-top:8px;
+            letter-spacing:1px;
+          ">VIEW STORY →</div>
+        </button>
+      `).join('')}
+
     </div>
-  `).join('');
+
+    ${totalPages > 1 ? `
+      <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-top:28px;
+      ">
+
+        <button type="button"
+          onclick="changeFanPage(-1)"
+          ${currentFanPage === 1 ? 'disabled' : ''}
+          style="background:#222;color:white;border:1px solid #ff4935;padding:10px 13px;border-radius:5px;cursor:pointer;">
+          ← PREVIOUS
+        </button>
+
+        ${Array.from({length:totalPages}, (_,i) => `
+          <button type="button"
+            onclick="goToFanPage(${i+1})"
+            style="
+              background:${currentFanPage === i+1 ? '#ff4935' : '#151515'};
+              color:white;
+              border:1px solid #ff4935;
+              padding:10px 13px;
+              border-radius:5px;
+              cursor:pointer;
+            ">
+            ${i+1}
+          </button>
+        `).join('')}
+
+        <button type="button"
+          onclick="changeFanPage(1)"
+          ${currentFanPage === totalPages ? 'disabled' : ''}
+          style="background:#222;color:white;border:1px solid #ff4935;padding:10px 13px;border-radius:5px;cursor:pointer;">
+          NEXT →
+        </button>
+      </div>
+    ` : ''}
+
+    <p style="color:#999;text-align:center;font-size:12px;margin-top:18px;">
+      Showing ${start + 1}–${Math.min(start + pageSize, filteredApprovedFans.length)}
+      of ${filteredApprovedFans.length} approved fans
+    </p>
+  `;
+
+  if (!document.getElementById('playbold-fan-grid-style')) {
+    const style = document.createElement('style');
+    style.id = 'playbold-fan-grid-style';
+    style.textContent = `
+      @media (min-width:601px) and (max-width:1024px) {
+        .playbold-fan-grid {
+          grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+        }
+      }
+      @media (min-width:1025px) {
+        .playbold-fan-grid {
+          grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
 }
+
+function changeFanPage(direction) {
+  const mobile = window.matchMedia('(max-width: 600px)').matches;
+  const pageSize = mobile ? 12 : 15;
+  const totalPages = Math.ceil(filteredApprovedFans.length / pageSize);
+
+  currentFanPage = Math.max(1, Math.min(totalPages, currentFanPage + direction));
+  renderFanWallPage();
+}
+
+function goToFanPage(page) {
+  currentFanPage = page;
+  renderFanWallPage();
+}
+
+function openFanProfile(index) {
+  const fan = filteredApprovedFans[index];
+  if (!fan) return;
+
+  const oldModal = document.getElementById('playbold-fan-profile');
+  if (oldModal) oldModal.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'playbold-fan-profile';
+
+  modal.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,0.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    overflow-y:auto;
+  `;
+
+  modal.innerHTML = `
+    <div style="
+      background:linear-gradient(145deg,#180909,#080808);
+      border:1px solid #ff4935;
+      border-radius:12px;
+      padding:22px;
+      width:100%;
+      max-width:560px;
+      max-height:90vh;
+      overflow-y:auto;
+      position:relative;
+      text-align:center;
+    ">
+
+      <button type="button"
+        onclick="document.getElementById('playbold-fan-profile').remove()"
+        aria-label="Close profile"
+        style="
+          position:absolute;
+          top:12px;
+          right:12px;
+          background:#ff4935;
+          color:white;
+          border:0;
+          border-radius:50%;
+          width:36px;
+          height:36px;
+          font-size:23px;
+          cursor:pointer;
+        ">×</button>
+
+      <div style="color:#ff4935;font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:18px;">
+        THE PLAYBOLD EXPEDITION 2027
+      </div>
+
+      <img
+        src="${escapeFanText(fan.public_photo_url)}"
+        alt="Photo of ${escapeFanText(fan.name)}"
+        style="
+          width:100%;
+          max-width:340px;
+          aspect-ratio:1/1;
+          object-fit:cover;
+          border-radius:9px;
+          border:2px solid #ff4935;
+        ">
+
+      <h2 style="color:white;margin:18px 0 8px;font-size:25px;">
+        ${escapeFanText(fan.name)}
+      </h2>
+
+      <p style="color:#ff4935;font-weight:bold;margin:8px 0;">
+        ${fan.age == null ? '' : 'AGE: ' + escapeFanText(fan.age)}
+      </p>
+
+      <p style="color:#ccc;margin:8px 0 20px;">
+        ${escapeFanText(fan.city)}, ${escapeFanText(fan.state)}
+      </p>
+
+      <div style="height:2px;width:55px;background:#ff4935;margin:18px auto;"></div>
+
+      <h3 style="color:#ff4935;font-size:14px;letter-spacing:1px;">
+        MY FAN STORY
+      </h3>
+
+      <p style="
+        color:white;
+        line-height:1.8;
+        white-space:pre-wrap;
+        text-align:left;
+        overflow-wrap:anywhere;
+      ">${escapeFanText(fan.fan_story || '')}</p>
+
+      <p style="color:#ff4935;font-weight:900;letter-spacing:2px;margin-top:25px;">
+        #PlayBold | #DriveBold
+      </p>
+
+    </div>
+  `;
+
+  modal.addEventListener('click', function(event) {
+    if (event.target === modal) modal.remove();
+  });
+
+  document.body.appendChild(modal);
+}
+
 
 function escapeFanText(value) {
   return String(value).replace(/[&<>"']/g, char => ({
