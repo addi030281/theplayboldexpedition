@@ -2323,18 +2323,50 @@ function renderFanWallPage() {
   }
 }
 
+
+
 function changeFanPage(direction) {
   const mobile = window.matchMedia('(max-width: 600px)').matches;
   const pageSize = mobile ? 12 : 15;
   const totalPages = Math.ceil(filteredApprovedFans.length / pageSize);
 
+  if (totalPages === 0) return;
+
   currentFanPage = Math.max(1, Math.min(totalPages, currentFanPage + direction));
+
+  const savedScrollPosition = window.scrollY;
+
+  if (document.activeElement) {
+    document.activeElement.blur();
+  }
+
   renderFanWallPage();
+
+  requestAnimationFrame(function () {
+    window.scrollTo(0, savedScrollPosition);
+  });
 }
 
 function goToFanPage(page) {
+  const mobile = window.matchMedia('(max-width: 600px)').matches;
+  const pageSize = mobile ? 12 : 15;
+  const totalPages = Math.ceil(filteredApprovedFans.length / pageSize);
+
+  if (page < 1 || page > totalPages) return;
+
   currentFanPage = page;
+
+  const savedScrollPosition = window.scrollY;
+
+  if (document.activeElement) {
+    document.activeElement.blur();
+  }
+
   renderFanWallPage();
+
+  requestAnimationFrame(function () {
+    window.scrollTo(0, savedScrollPosition);
+  });
 }
 
 function openFanProfile(index) {
