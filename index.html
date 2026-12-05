@@ -2163,5 +2163,23 @@ async function searchFanWall() {
 
 document.addEventListener('DOMContentLoaded', loadApprovedFanWall);
   </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.location.hash === "#fan-submission") {
+    const form = document.getElementById("fan-submission");
+
+    if (form) {
+      form.hidden = false;
+
+      setTimeout(function () {
+        form.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 300);
+    }
+  }
+});
+  </script>
 </body>
 </html>
