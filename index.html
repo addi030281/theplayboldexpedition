@@ -2296,17 +2296,31 @@ h2.section-hashtag.white {
    PLAYBOLD PODCAST — SCOPED STYLES
 ====================================================== */
 
+
 .pb-podcast {
   --pb-red: #FF4935;
   --pb-black: #080808;
   --pb-white: #ffffff;
   --pb-grey: #b9b9b9;
+
   background: var(--pb-black);
   color: var(--pb-white);
+
   width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+
+  position: relative;
+  left: 0;
+  right: 0;
+
   overflow: hidden;
   font-family: inherit;
 }
+
 
 .pb-podcast * {
   box-sizing: border-box;
