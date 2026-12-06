@@ -3277,32 +3277,108 @@ body > section#expedition-route {
     const form = root.querySelector("#" + formId);
     const output = root.querySelector("#" + messageId);
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
 
-      if (!form.reportValidity()) return;
+  /* LIVE PODCAST EPISODES — SUPABASE */
 
-      output.textContent =
-        "Your details are filled in correctly. The submission system " +
-        "has not been connected yet, so your response has not been sent.";
+  async function loadPodcastEpisodes() {
+    const latest = root.querySelector("#pbLatestEpisode");
+    const episodeList = root.querySelector("#pbEpisodeList");
 
-      output.style.color = "#FF4935";
-    });
+    if (!latest || !episodeList) return;
+
+    latest.innerHTML = `
+      <div class="pb-latest-info">
+        <span class="pb-content-label">LATEST EPISODE</span>
+        <h3>LOADING PODCAST...</h3>
+      </div>`;
+
+    episodeList.innerHTML = "";
+
+    try {
+      const { data, error } = await fanDB
+        .from("podcast_episodes")
+        .select("*")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        latest.innerHTML = `
+          <div class="pb-latest-info">
+            <span class="pb-content-label">LATEST EPISODE</span>
+            <h3>THE NEXT PLAYBOLD STORY IS COMING</h3>
+            <p>Our latest episode will appear here. Stay tuned!</p>
+          </div>`;
+        return;
+      }
+
+      const makeLinks = episode => `
+        <div class="pb-media-links">
+          ${episode.youtube_url ? `<a class="pb-media-link pb-video-link" href="${episode.youtube_url}" target="_blank" rel="noopener">WATCH EPISODE ↗</a>` : ""}
+          ${episode.facebook_url ? `<a class="pb-media-link" href="${episode.facebook_url}" target="_blank" rel="noopener">FACEBOOK ↗</a>` : ""}
+          ${episode.spotify_url ? `<a class="pb-media-link pb-audio-link" href="${episode.spotify_url}" target="_blank" rel="noopener">LISTEN ON SPOTIFY ↗</a>` : ""}
+        </div>`;
+
+      const featured = data[0];
+
+      latest.innerHTML = `
+        <div class="pb-latest-visual">
+          ${featured.thumbnail_url
+            ? `<img src="${featured.thumbnail_url}" alt="${featured.title}" style="width:100%;height:100%;object-fit:cover;">`
+            : `<div class="pb-play-symbol">▶</div>`}
+          <span>THE PLAYBOLD PODCAST</span>
+        </div>
+        <div class="pb-latest-info">
+          <span class="pb-content-label">LATEST EPISODE</span>
+          <h3>${featured.title || "UNTITLED EPISODE"}</h3>
+          <p>${featured.description || ""}</p>
+          ${makeLinks(featured)}
+        </div>`;
+
+      const selectedSeries = series[0];
+
+      function renderEpisodeList(index) {
+        const selectedTitle = series[index].title;
+        const matching = data.filter(ep =>
+          String(ep.series_key).toLowerCase().replace(/[_-]/g, " ") ===
+          selectedTitle.toLowerCase().replace(/[_-]/g, " ")
+        );
+
+        episodeList.innerHTML = matching.length
+          ? matching.map(ep => `
+            <article class="pb-episode-item">
+              ${ep.thumbnail_url ? `<img src="${ep.thumbnail_url}" alt="${ep.title}" style="width:100%;max-height:220px;object-fit:cover;">` : ""}
+              <div class="pb-episode-info">
+                <span class="pb-content-label">EPISODE ${ep.episode_number || ""}</span>
+                <h3>${ep.title || "UNTITLED EPISODE"}</h3>
+                <p>${ep.description || ""}</p>
+                ${makeLinks(ep)}
+              </div>
+            </article>`).join("")
+          : `<p>No published episodes in this series yet.</p>`;
+      }
+
+      const originalShowSeries = showSeries;
+      showSeries = function(index) {
+        originalShowSeries(index);
+        renderEpisodeList(index);
+      };
+
+      renderEpisodeList(0);
+
+    } catch (err) {
+      console.error("Podcast loading error:", err);
+      latest.innerHTML = `
+        <div class="pb-latest-info">
+          <h3>PODCAST TEMPORARILY UNAVAILABLE</h3>
+          <p>Please check back soon.</p>
+        </div>`;
+    }
   }
 
-  prepareForm(
-    "pbQuestionForm",
-    "pbQuestionMessage",
-    "Your question is ready."
-  );
+  loadPodcastEpisodes();
 
-  prepareForm(
-    "pbGuestForm",
-    "pbGuestMessage",
-    "Your guest application is ready."
-  );
-
-})();
 </script>
 
 
