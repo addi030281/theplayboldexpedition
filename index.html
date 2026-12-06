@@ -766,16 +766,23 @@ html, body {
   }
 }
 
+
 /* =========================================
    PLAYBOLD - UNIVERSAL SECTION DIVIDERS
-   Brand Red: #FF4935
+   BRAND RED: #FF4935
    ========================================= */
 
 body > section {
   position: relative;
   box-sizing: border-box;
+
+  /* Equal spacing on both sides of divider */
+  padding-top: 25px !important;
   padding-bottom: 25px !important;
-  margin-bottom: 25px !important;
+
+  /* Remove inconsistent external spacing */
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 body > section::after {
@@ -784,10 +791,12 @@ body > section::after {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+
   width: 100vw;
   height: 2px;
   background: #FF4935;
 }
+
 
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
