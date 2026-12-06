@@ -372,7 +372,7 @@ await loadRecords();
 
 $('addRecord').onclick=()=>openEditor();
 
-let query=db.from(currentPage).select('*');
+let query=db.from(currentPage==='podcast'?'podcast_episodes':currentPage).select('*');
 
 if(currentPage==='podcast'){
 query=query.eq('series_key',currentPodcastSeries);
@@ -507,7 +507,7 @@ openEditor(records.find(r=>r.id===edit.dataset.edit));
 if(del){
 if(!confirm('Permanently delete this record?'))return;
 
-const {error}=await db.from(currentPage).delete().eq('id',del.dataset.delete);
+const {error}=await db.from(currentPage==='podcast'?'podcast_episodes':currentPage).delete().eq('id',del.dataset.delete);
 
 if(error)alert(error.message);
 else await loadRecords();
@@ -596,9 +596,15 @@ payload[input.dataset.upload]=data.publicUrl;
 }
 let result;
 if(editingId){
-result=await db.from(currentPage).update(payload).eq('id',editingId);
+let result;
+if(editingId){
+result=await db.from(currentPage==='podcast'?'podcast_episodes':currentPage).update(payload).eq('id',editingId);
 }else{
-result=await db.from(currentPage).insert(payload);
+result=await db.from(currentPage==='podcast'?'podcast_episodes':currentPage).insert(payload);
+}
+if(result.error)throw result.error;
+closeEditor();
+await loadRecords();
 }
 if(result.error)throw result.error;
 closeEditor();
