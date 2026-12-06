@@ -791,10 +791,21 @@ body > section::after {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-
   width: 100vw;
   height: 2px;
   background: #FF4935;
+}
+
+body > section#expedition-route::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 2px;
+  background: #FF4935;
+  z-index: 10;
 }
 
 
