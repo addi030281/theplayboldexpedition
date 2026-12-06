@@ -135,6 +135,20 @@ fields:[
 ['platform','Platform','text'],
 ['is_published','Published','checkbox']
 ]},
+  podcast:{
+title:'Podcast Studio',
+fields:[
+['series_key','Podcast Series','text',true],
+['episode_number','Episode Number','number',true],
+['title','Episode Title','text',true],
+['description','Description','textarea'],
+['thumbnail_url','Episode Thumbnail','image'],
+['youtube_url','YouTube URL','text'],
+['facebook_url','Facebook URL','text'],
+['spotify_url','Spotify URL','text'],
+['is_published','Published','checkbox'],
+['display_order','Display Order','number']
+]},
 stories:{
 title:'News & Stories',
 fields:[
@@ -210,7 +224,15 @@ let currentPage='dashboard';
 let editingId=null;
 let currentUser=null;
 let records=[];
+const podcastSeries=[
+{key:'beyond_the_boundary',name:'Beyond the Boundary',edition:'Player Edition'},
+{key:'the_12th_man',name:'The 12th Man',edition:'Fan Edition'},
+{key:'the_pre_match_huddle',name:'The Pre-Match Huddle',edition:''},
+{key:'the_final_whistle',name:'The Final Whistle',edition:'Post-Match Edition'},
+{key:'the_roadside_diaries',name:'The Roadside Diaries',edition:'Expedition Edition'}
+];
 
+let currentPodcastSeries='beyond_the_boundary';
 const $=id=>document.getElementById(id);
 
 function safe(value){
@@ -394,6 +416,166 @@ const {error:removeError}=await db.storage
 .from('fan-wall-public')
 .remove([decodeURIComponent(publicPath)]);
 
+async function loadRecords(){
+const config=configs[currentPage];
+
+let seriesTabs='';
+
+if(currentPage==='podcast'){
+seriesTabs=`
+<div class="panel" style="margin:18px 0">
+<h3 class="gold">SELECT PODCAST SERIES</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+${podcastSeries.map(s=>`
+<button
+type="button"
+class="${currentPodcastSeries===s.key?'':'secondary'}"
+data-series="${s.key}"
+style="margin:3px">
+${safe(s.name)}
+</button>
+`).join('')}
+</div>
+<p class="small" style="margin-top:12px">
+${safe(podcastSeries.find(s=>s.key===currentPodcastSeries)?.edition||'')}
+</p>
+</div>`;
+}
+
+$('content').innerHTML=`
+<div class="top">
+<div>
+<h1 class="gold">${safe(config.title)}</h1>
+<p class="small">Manage your ${safe(config.title.toLowerCase())}</p>
+</div>
+<button id="addRecord">+ Add New</button>
+</div>
+${seriesTabs}
+<div id="tableMessage" class="small">Loading...</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Preview</th><th>Title / Name</th><th>Status</th><th>Actions</th></tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>`;
+
+if(currentPage==='podcast'){
+$('content').querySelectorAll('[data-series]').forEach(btn=>{
+btn.onclick=async()=>{
+currentPodcastSeries=btn.dataset.series;
+await loadRecords();
+};
+});
+}
+
+$('addRecord').onclick=()=>openEditor();
+
+let query=db.from(currentPage).select('*');
+
+if(currentPage==='podcast'){
+query=query.eq('series_key',currentPodcastSeries);
+}
+
+const {data,error}=await query.order(
+(currentPage==='stories'||currentPage==='fan_submissions')?'created_at':'display_order',
+{ascending:true}
+);
+
+if(error){
+$('tableMessage').textContent=error.message;
+return;
+}
+
+records=data||[];
+
+if(currentPage==='fan_submissions'){
+for(const r of records){
+if(r.photograph_url){
+const {data:photoData,error:photoError}=await db.storage
+.from('fan-photos')
+.createSignedUrl(r.photograph_url,3600);
+
+r.previewUrl=photoError?'':photoData.signedUrl;
+}
+}
+}
+
+$('tableMessage').textContent=records.length+' records';
+
+$('rows').innerHTML=records.map(r=>{
+const name=r.title||r.name||r.city||r.platform||'Untitled';
+
+const image=currentPage==='fan_submissions'
+?r.previewUrl
+:(r.image_url||r.cover_image||r.thumbnail_url||r.logo_url);
+
+const status=currentPage==='fan_submissions'
+?r.approval_status
+:(r.is_published===false?'Draft':'Published');
+
+return `<tr>
+<td>${image?`<img src="${safe(image)}" alt="">`:'—'}</td>
+<td>${safe(name)}</td>
+<td>${status}</td>
+<td>
+<div class="actions">
+${currentPage==='fan_submissions'?`<button data-approve="${r.id}">Approve</button><button class="danger" data-reject="${r.id}">Reject</button>`:''}
+<button class="secondary" data-edit="${r.id}">Edit</button>
+<button class="danger" data-delete="${r.id}">Delete</button>
+</div>
+</td>
+</tr>`;
+}).join('')||'<tr><td colspan="4">No records yet. Click Add New.</td></tr>';
+
+$('rows').onclick=async e=>{
+const approve=e.target.closest('[data-approve]');
+const reject=e.target.closest('[data-reject]');
+
+if(approve||reject){
+const id=(approve||reject).dataset.approve||(approve||reject).dataset.reject;
+const status=approve?'approved':'rejected';
+
+if(!confirm(`Are you sure you want to ${status} this fan submission?`))return;
+
+try{
+const fan=records.find(r=>r.id===id);
+if(!fan)throw new Error('Fan submission not found.');
+
+let publicPhotoUrl=fan.public_photo_url||null;
+
+if(approve){
+if(!fan.photograph_url)throw new Error('Original fan photograph is missing.');
+
+const {data:file,error:downloadError}=await db.storage
+.from('fan-photos')
+.download(fan.photograph_url);
+
+if(downloadError)throw downloadError;
+
+const ext=fan.photograph_url.split('.').pop().toLowerCase();
+const publicPath='fans/'+id+'-'+crypto.randomUUID()+'.'+ext;
+
+const {error:uploadError}=await db.storage
+.from('fan-wall-public')
+.upload(publicPath,file,{upsert:false});
+
+if(uploadError)throw uploadError;
+
+publicPhotoUrl=db.storage
+.from('fan-wall-public')
+.getPublicUrl(publicPath).data.publicUrl;
+}
+
+if(reject&&publicPhotoUrl){
+const publicPath=publicPhotoUrl.split('/fan-wall-public/')[1]?.split('?')[0];
+
+if(publicPath){
+const {error:removeError}=await db.storage
+.from('fan-wall-public')
+.remove([decodeURIComponent(publicPath)]);
+
 if(removeError)throw removeError;
 }
 }
@@ -414,14 +596,19 @@ alert('Could not update fan approval: '+err.message);
 }
 return;
 }
+
 const edit=e.target.closest('[data-edit]');
 const del=e.target.closest('[data-delete]');
+
 if(edit){
 openEditor(records.find(r=>r.id===edit.dataset.edit));
 }
+
 if(del){
 if(!confirm('Permanently delete this record?'))return;
+
 const {error}=await db.from(currentPage).delete().eq('id',del.dataset.delete);
+
 if(error)alert(error.message);
 else await loadRecords();
 }
@@ -430,25 +617,44 @@ else await loadRecords();
 
 function openEditor(record=null){
 editingId=record?.id||null;
-$('editorTitle').textContent=editingId?'Edit record':'Add new record';
+
+$('editorTitle').textContent=editingId?'Edit episode':'Add new episode';
+
 const form=$('recordForm');
+
 form.innerHTML=configs[currentPage].fields.map(([key,label,type,required])=>{
 const value=record?.[key];
+
+if(currentPage==='podcast' && key==='series_key'){
+const selected=record?.series_key||currentPodcastSeries;
+const series=podcastSeries.find(s=>s.key===selected);
+
+return `
+<label>Podcast Series</label>
+<p class="gold">${safe(series?.name||'')}</p>
+<input type="hidden" name="series_key" value="${safe(selected)}">
+`;
+}
+
 if(type==='checkbox'){
 return `<label><input style="width:auto" type="checkbox" name="${key}" ${value?'checked':''}> ${label}</label><br><br>`;
 }
+
 if(type==='textarea'){
 return `<label>${label}</label><textarea name="${key}" rows="4">${safe(value)}</textarea>`;
 }
+
 if(type==='image'){
 return `<label>${label}</label><input name="${key}" value="${safe(value)}" placeholder="Image URL or upload an image"><input type="file" accept="image/*" data-upload="${key}">`;
 }
+
 return `<label>${label}</label><input name="${key}" type="${type}" value="${safe(value)}" ${required?'required':''}>`;
 }).join('')+`
 <div class="actions">
 <button type="submit">Save Changes</button>
 <button type="button" class="secondary" id="cancelForm">Cancel</button>
 </div>`;
+
 $('formMessage').textContent='';
 $('editor').style.display='block';
 $('cancelForm').onclick=closeEditor;
@@ -471,6 +677,9 @@ payload[key]=type==='checkbox'?input.checked:input.value.trim();
 if(type==='number')payload[key]=Number(payload[key]||0);
 if(type==='date' && !payload[key])payload[key]=null;
 }
+  if(currentPage==='podcast' && !editingId){
+  payload.series_key=currentPodcastSeries;
+  }
 $('formMessage').textContent='Saving...';
 try{
 for(const input of form.querySelectorAll('[data-upload]')){
