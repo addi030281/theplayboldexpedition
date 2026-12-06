@@ -594,21 +594,19 @@ if(uploadError)throw uploadError;
 const {data}=db.storage.from('playbold-media').getPublicUrl(path);
 payload[input.dataset.upload]=data.publicUrl;
 }
-let result;
-if(editingId){
+
 let result;
 if(editingId){
 result=await db.from(currentPage==='podcast'?'podcast_episodes':currentPage).update(payload).eq('id',editingId);
 }else{
 result=await db.from(currentPage==='podcast'?'podcast_episodes':currentPage).insert(payload);
 }
+
 if(result.error)throw result.error;
+
 closeEditor();
 await loadRecords();
-}
-if(result.error)throw result.error;
-closeEditor();
-await loadRecords();
+
 }catch(err){
 $('formMessage').textContent=err.message;
 }
