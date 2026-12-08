@@ -76,6 +76,10 @@ table{min-width:650px}
 <button class="secondary" id="logout">Logout</button>
 </header>
 <div class="layout">
+  
+<button onclick="showPage('expedition_stops')">Expedition Stops</button>
+<button onclick="showPage('expedition_legs')">Journey Legs</button>
+
 <nav id="nav">
 <button class="active" data-page="dashboard">⌂ Dashboard</button>
 <button data-page="gallery">▧ Photo Gallery</button>
@@ -168,6 +172,36 @@ fields:[
 ['display_order','Display order','number'],
 ['is_published','Published','checkbox']
 ]},
+  
+expedition_stops:{
+  title:'Expedition Route Stops',
+  fields:[
+    ['stop_number','Stop Number','number',true],
+    ['city','City','text',true],
+    ['state','State','text'],
+    ['description','Destination Description','textarea'],
+    ['latitude','Latitude','number'],
+    ['longitude','Longitude','number'],
+    ['image_url','Destination Photograph','image'],
+    ['display_order','Display Order','number'],
+    ['is_published','Published on Website','checkbox']
+  ]
+},
+expedition_legs:{
+  title:'Expedition Journey Legs',
+  fields:[
+    ['leg_number','Leg Number','number',true],
+    ['from_stop_id','Starting Stop ID','text'],
+    ['to_stop_id','Destination Stop ID','text'],
+    ['distance_km','Distance (KM)','number'],
+    ['travel_dates','Travel Dates','text'],
+    ['description','Journey Description','textarea'],
+    ['roadbook_content','Roadbook Details','textarea'],
+    ['display_order','Display Order','number'],
+    ['is_published','Published on Website','checkbox']
+  ]
+},
+
 vehicles:{
 title:'Our Expedition Cars',
 fields:[
