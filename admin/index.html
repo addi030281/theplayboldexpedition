@@ -656,6 +656,100 @@ $('loginMessage').textContent=err.message;
 }
 })();
 </script>
+  
+<script>
+// PLAYBOLD EXPEDITION MANAGER
+// Automatic Journey Leg Stop Dropdowns
+
+(function () {
+    const originalOpenEditor = window.openEditor;
+
+    if (typeof originalOpenEditor !== 'function') {
+        console.error('Expedition Manager: openEditor function not found.');
+        return;
+    }
+
+    window.openEditor = async function (record = null) {
+        await originalOpenEditor.apply(this, arguments);
+
+        if (window.currentPage !== 'expedition_legs') return;
+
+        const form = document.getElementById('recordForm');
+        if (!form) return;
+
+        const { data: stops, error } = await db
+            .from('expedition_stops')
+            .select('id, stop_number, city, state')
+            .order('stop_number', { ascending: true });
+
+        if (error) {
+            alert('Could not load expedition stops: ' + error.message);
+            return;
+        }
+
+        function makeStopDropdown(fieldName, labelText) {
+            const oldField =
+                form.querySelector('[name="' + fieldName + '"]') ||
+                form.querySelector('#' + fieldName);
+
+            if (!oldField) {
+                console.error('Field not found:', fieldName);
+                return;
+            }
+
+            const selectedValue = oldField.value || '';
+
+            const select = document.createElement('select');
+
+            select.name = fieldName;
+            select.id = oldField.id || fieldName;
+            select.required = oldField.required;
+            select.className = oldField.className;
+            select.style.cssText = oldField.style.cssText;
+            select.style.width = '100%';
+            select.style.padding = '12px';
+            select.style.borderRadius = '6px';
+            select.style.boxSizing = 'border-box';
+
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = 'Select ' + labelText;
+            select.appendChild(placeholder);
+
+            stops.forEach(stop => {
+                const option = document.createElement('option');
+
+                option.value = stop.id;
+
+                option.textContent =
+                    'STOP ' +
+                    String(stop.stop_number).padStart(2, '0') +
+                    ' — ' +
+                    stop.city +
+                    (stop.state ? ', ' + stop.state : '');
+
+                if (stop.id === selectedValue) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+            });
+
+            oldField.replaceWith(select);
+
+            const label = form.querySelector(
+                'label[for="' + fieldName + '"]'
+            );
+
+            if (label) label.textContent = labelText;
+        }
+
+        makeStopDropdown('from_stop_id', 'Starting Stop');
+        makeStopDropdown('to_stop_id', 'Destination Stop');
+    };
+})();
+</script>
+
 </body>
 </html>
 
